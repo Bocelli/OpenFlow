@@ -74,6 +74,12 @@ fun OnboardingWizard(
         mutableStateOf(PowerOptimizationHelper.isIgnoringBatteryOptimizations(context))
     }
 
+    val micLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        hasMicPermission = isGranted
+    }
+
     LaunchedEffect(resumeTrigger, currentStep) {
         hasOverlayPermission = Settings.canDrawOverlays(context)
         hasAccessibilityPermission = isAccessibilityServiceEnabled(context)
@@ -173,6 +179,7 @@ fun OnboardingWizard(
                             hasMic = hasMicPermission,
                             hasOverlay = hasOverlayPermission,
                             isBatteryOptIgnored = isBatteryOptIgnored,
+                            onMicClick = { micLauncher.launch(Manifest.permission.RECORD_AUDIO) },
                             onAccessibilityClick = {
                                 context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                             },
@@ -508,14 +515,12 @@ private fun OnboardingStepPermissions(
     hasMic: Boolean,
     hasOverlay: Boolean,
     isBatteryOptIgnored: Boolean,
+    onMicClick: () -> Unit,
     onAccessibilityClick: () -> Unit,
     onOverlayClick: () -> Unit,
     onBatteryOptClick: () -> Unit,
     onBrandSettingsClick: () -> Unit
 ) {
-    val micLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) {}
     val brand = remember { PowerOptimizationHelper.getDeviceBrand() }
 
     Column(
@@ -554,7 +559,7 @@ private fun OnboardingStepPermissions(
             description = "Per registrare l'audio della tua voce con DSP hardware di cancellazione rumore ed eco.",
             isGranted = hasMic,
             actionLabel = "Concedi Microfono",
-            onClick = { micLauncher.launch(Manifest.permission.RECORD_AUDIO) }
+            onClick = onMicClick
         )
 
         PermissionStepCard(
@@ -626,7 +631,7 @@ private fun OnboardingStepVocabAndGestures(prefs: PreferencesManager) {
                     vocabText = it
                     prefs.customVocabulary = it
                 },
-                placeholder = { Text("Michele, OpenFlow, Wispr Flow, 5800X3D...") },
+                placeholder = { Text("OpenFlow, Groq, Gemini, 5800X3D...") },
                 modifier = Modifier.fillMaxWidth(),
                 maxLines = 3,
                 colors = OutlinedTextFieldDefaults.colors(

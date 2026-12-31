@@ -165,7 +165,7 @@ class PreferencesManager(context: Context) {
         set(value) = prefs.edit().putBoolean(KEY_ONBOARDING_DONE, value).apply()
 
     var customVocabulary: String
-        get() = prefs.getString(KEY_CUSTOM_VOCABULARY, "Michele, OpenFlow, Wispr Flow, Antigravity") ?: "Michele, OpenFlow, Wispr Flow, Antigravity"
+        get() = prefs.getString(KEY_CUSTOM_VOCABULARY, DEFAULT_CUSTOM_VOCABULARY) ?: DEFAULT_CUSTOM_VOCABULARY
         set(value) = prefs.edit().putString(KEY_CUSTOM_VOCABULARY, value.trim()).apply()
 
     var stealthModeEnabled: Boolean
@@ -209,6 +209,7 @@ class PreferencesManager(context: Context) {
     fun isConfigured(): Boolean = currentApiKey.isNotBlank()
 
     companion object {
+        const val DEFAULT_CUSTOM_VOCABULARY = "OpenFlow, Wispr Flow, Groq, Gemini, OpenAI"
         private const val KEY_OPENAI_KEY = "key_openai_token"
         private const val KEY_GROQ_KEY = "key_groq_token"
         private const val KEY_GEMINI_KEY = "key_gemini_token"

@@ -13,7 +13,7 @@ class PromptPresetTest {
         val naturalPrompt = PromptPreset.NATURAL.prompt
 
         assertTrue(naturalPrompt.contains("ESCLUSIVAMENTE"))
-        assertTrue(naturalPrompt.contains("intercalari", ignoreCase = true))
+        assertTrue(naturalPrompt.contains("esitazioni", ignoreCase = true))
         assertTrue(naturalPrompt.contains("PARAGRAFI", ignoreCase = true))
         assertTrue(naturalPrompt.contains("VIRGOLETTE", ignoreCase = true))
     }
@@ -23,7 +23,12 @@ class PromptPresetTest {
         for (preset in PromptPreset.values()) {
             assertTrue(preset.title.isNotBlank())
             assertTrue(preset.description.isNotBlank())
-            assertTrue(preset.prompt.isNotBlank())
+            if (preset == PromptPreset.RAW_WHISPER) {
+                // RAW_WHISPER salta di proposito il passaggio LLM: nessun prompt
+                assertTrue(preset.prompt.isBlank())
+            } else {
+                assertTrue(preset.prompt.isNotBlank())
+            }
         }
     }
 
@@ -96,6 +101,11 @@ class PromptPresetTest {
     @Test
     fun testSanitizerKeepsWordsStartingWithBroadcast() {
         assertEquals("Broadcasting è partito", AiPipelineClient.sanitizeAndFormatText("Broadcasting è partito"))
+    }
+
+    @Test
+    fun testSingleWordCiaoIsNotTreatedAsHallucination() {
+        assertEquals("Ciao", AiPipelineClient.sanitizeAndFormatText("ciao"))
     }
 
     @Test

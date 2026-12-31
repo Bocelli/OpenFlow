@@ -307,6 +307,14 @@ class FloatingBubbleOverlay(
         handler.removeCallbacks(singleTapRunnable)
         fadeAnimator?.cancel()
         widthAnimator?.cancel()
+        // Forza lo stato IDLE: anche se stava registrando o elaborando, lo schermo spento deve nascondere l'overlay
+        if (currentState != BubbleState.IDLE) {
+            currentState = BubbleState.IDLE
+            bubbleView?.updateState(BubbleState.IDLE)
+        }
+        isPushToTalkActive = false
+        isCancelCandidate = false
+        bubbleView?.setCancelCandidate(false)
         hide()
     }
 

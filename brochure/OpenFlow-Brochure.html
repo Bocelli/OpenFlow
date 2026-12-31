@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFlow — Brochure</title>
+<style>
+  :root {
+    --bg: #0C0D0F;
+    --card: #141519;
+    --elev: #1B1C22;
+    --line: #23252E;
+    --line-2: #343744;
+    --text: #F1F1F3;
+    --muted: #9A9CA8;
+    --dim: #6B6E7B;
+    --emerald: #10B981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --sky: #38BDF8;
+    --amber: #F59E0B;
+    --violet: #A78BFA;
+    --red: #EF4444;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #060709; color: var(--text);
+    font-family: "Segoe UI Variable Display", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif; }
+  .page {
+    width: 210mm; min-height: 297mm; margin: 10mm auto; padding: 13mm 14mm 12mm;
+    background: var(--bg); position: relative; overflow: hidden;
+    box-shadow: 0 18px 60px rgba(0,0,0,.55);
+    display: flex; flex-direction: column;
+  }
+  .page + .page { margin-top: 8mm; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+  }
+  .glow {
+    position: absolute; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,.16), rgba(16,185,129,0) 70%);
+    top: -190px; right: -150px; pointer-events: none;
+  }
+  .glow-2 {
+    position: absolute; width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,.10), rgba(56,189,248,0) 70%);
+    bottom: -180px; left: -140px; pointer-events: none;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; z-index: 1; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 14px; background: var(--elev);
+    border: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .logo i { display: block; width: 5px; border-radius: 3px; background: var(--text); }
+  .logo i:nth-child(1) { height: 13px; opacity: .55; }
+  .logo i:nth-child(2) { height: 25px; background: var(--emerald); }
+  .logo i:nth-child(3) { height: 17px; opacity: .8; }
+  .brand h1 { margin: 0; font-size: 25px; letter-spacing: -0.6px; line-height: 1; }
+  .brand small { display: block; margin-top: 4px; font-size: 10.5px; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
+  .pill-meta {
+    font-size: 10.5px; color: var(--muted); border: 1px solid var(--line-2);
+    padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .hero { position: relative; z-index: 1; margin-top: 20px; }
+  .kicker { color: var(--emerald); font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 700; }
+  .hero h2 { margin: 8px 0 10px; font-size: 34px; line-height: 1.06; letter-spacing: -1.1px; max-width: 560px; }
+  .hero h2 span { color: var(--emerald); }
+  .hero p { margin: 0; font-size: 12.5px; line-height: 1.62; color: var(--muted); max-width: 590px; }
+  .visual {
+    margin-top: 18px; padding: 18px 18px 16px; border-radius: 20px;
+    background: linear-gradient(135deg, #141519 0%, #101116 55%, #0E1518 100%);
+    border: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .visual h3 { margin: 0 0 8px; font-size: 11px; letter-spacing: 1.3px; color: var(--dim); text-transform: uppercase; }
+  .visual svg { display: block; width: 100%; height: auto; }
+  .visual p { margin: 8px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--dim); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .card h4 { margin: 0 0 5px; font-size: 13.5px; letter-spacing: -0.2px; }
+  .card p { margin: 0; font-size: 10.5px; line-height: 1.55; color: var(--muted); }
+  .badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    padding: 3px 7px; border-radius: 999px; margin-bottom: 8px; }
+  .badge.green { color: var(--emerald); background: var(--emerald-soft); border: 1px solid rgba(16,185,129,.35); }
+  .badge.amber { color: var(--amber); background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.35); }
+  .badge.sky { color: var(--sky); background: rgba(56,189,248,.13); border: 1px solid rgba(56,189,248,.35); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .step b { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px;
+    background: var(--emerald-soft); color: var(--emerald); font-size: 11px; margin-bottom: 8px; }
+  .step h4 { margin: 0 0 4px; font-size: 12.5px; }
+  .step p { margin: 0; font-size: 10px; line-height: 1.5; color: var(--muted); }
+  .section-title { display: flex; align-items: center; gap: 10px; margin: 20px 0 10px; position: relative; z-index: 1; }
+  .section-title .bar { width: 4px; height: 18px; border-radius: 2px; background: var(--emerald); }
+  .section-title h3 { margin: 0; font-size: 16px; letter-spacing: -0.3px; }
+  .section-title small { color: var(--dim); font-size: 10.5px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px; }
+  .panel-head { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+  .os-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .os-dot.a { background: var(--emerald); }
+  .os-dot.w { background: var(--sky); }
+  .panel h4 { margin: 0; font-size: 13.5px; }
+  .panel h4 small { color: var(--dim); font-weight: 400; font-size: 10.5px; margin-left: 4px; }
+  .panel ol { margin: 0; padding-left: 16px; }
+  .panel li { font-size: 10.5px; line-height: 1.55; color: var(--muted); margin-bottom: 4px; }
+  .panel li b { color: var(--text); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { text-align: left; font-size: 10px; padding: 6px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); text-transform: uppercase; letter-spacing: .8px; font-size: 8.5px; font-weight: 700; }
+  td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+  td { color: var(--muted); line-height: 1.45; }
+  tr:last-child td { border-bottom: none; }
+  .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin-top: 4px; }
+  .feature { display: flex; gap: 8px; font-size: 10.5px; line-height: 1.45; color: var(--muted); }
+  .feature .tick { color: var(--emerald); font-weight: 700; flex: 0 0 auto; }
+  .feature b { color: var(--text); font-weight: 600; }
+  .callout {
+    margin-top: 14px; padding: 13px 15px; border-radius: 16px; border: 1px solid rgba(16,185,129,.32);
+    background: linear-gradient(135deg, rgba(16,185,129,.11), rgba(16,185,129,.03));
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; z-index: 1;
+  }
+  .callout h4 { margin: 0 0 3px; font-size: 13px; }
+  .callout p { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+  .url { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px; color: var(--emerald);
+    background: #0A1210; border: 1px solid rgba(16,185,129,.3); padding: 8px 11px; border-radius: 10px; white-space: nowrap; }
+  footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex;
+    justify-content: space-between; gap: 10px; font-size: 9.5px; color: var(--dim); position: relative; z-index: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 9.5px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line-2);
+    background: var(--elev); color: var(--muted); }
+  .note { margin-top: 10px; font-size: 9.5px; color: var(--dim); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<section class="page">
+  <div class="glow"></div>
+  <div class="glow-2"></div>
+
+  <header>
+    <div class="brand">
+      <div class="logo"><i></i><i></i><i></i></div>
+      <div>
+        <h1>OpenFlow</h1>
+        <small>Dettatura vocale IA · Open source · BYOK</small>
+      </div>
+    </div>
+    <div class="pill-meta">v1.1.0 · Android + Windows</div>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">L'alternativa a Wispr Flow senza abbonamento</div>
+    <h2>Parla. OpenFlow scrive.<br><span>Gratis o a consumo.</span></h2>
+    <p>Trascrizione veloce con Whisper o Gemini e rifinitura automatica con un LLM: punteggiatura, paragrafi e lo stile che scegli. Le tue chiavi API restano sul tuo dispositivo e l'audio va diretto al provider che preferisci.</p>
+  </div>
+
+  <div class="visual">
+    <div>
+      <h3>Android · Dynamic Island</h3>
+      <svg viewBox="0 0 280 118" role="img" aria-label="Bolla Android Dynamic Island">
+        <defs>
+          <linearGradient id="ph" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1B1C22"/><stop offset="1" stop-color="#0F1014"/>
+          </linearGradient>
+        </defs>
+        <rect x="64" y="6" width="152" height="106" rx="18" fill="url(#ph)" stroke="#2A2D39"/>
+        <circle cx="140" cy="26" r="7" fill="#050506" stroke="#2E3140"/>
+        <rect x="118" y="17" width="44" height="18" rx="9" fill="#000" stroke="#38BDF8" stroke-width="1.4"/>
+        <circle cx="140" cy="26" r="1.6" fill="#10B981"/>
+        <rect x="36" y="19" width="150" height="34" rx="17" fill="#000" stroke="#38BDF8" stroke-width="1.6"/>
+        <g fill="#E4E4E7">
+          <rect x="52" y="32" width="3" height="8" rx="1.5"/>
+          <rect x="59" y="27" width="3" height="18" rx="1.5" fill="#38BDF8"/>
+          <rect x="66" y="30" width="3" height="12" rx="1.5"/>
+          <rect x="73" y="25" width="3" height="22" rx="1.5"/>
+          <rect x="80" y="31" width="3" height="10" rx="1.5"/>
+        </g>
+        <circle cx="104" cy="36" r="3.4" fill="#EF4444"/>
+        <text x="113" y="40" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#E4E4E7">00:04</text>
+        <rect x="52" y="74" width="92" height="29" rx="14.5" fill="#0B0B0D" stroke="#10B981" stroke-width="1.3"/>
+        <text x="62" y="92" font-size="10" font-weight="700" fill="#10B981">✓ Inserito</text>
+      </svg>
+      <p>Bolla agganciata al foro fotocamera. Si espande a due ali durante la dettatura e resta discreta a riposo.</p>
+    </div>
+    <div>
+      <h3>Windows · Pillola + Icona</h3>
+      <svg viewBox="0 0 280 118" role="img" aria-label="Pillola Windows minimizzabile a icona">
+        <rect x="20" y="14" width="240" height="40" rx="20" fill="#1D1B20" stroke="#36343B"/>
+        <g fill="#938F99">
+          <circle cx="37" cy="28" r="1.6"/><circle cx="37" cy="34" r="1.6"/><circle cx="37" cy="40" r="1.6"/>
+          <circle cx="42" cy="28" r="1.6"/><circle cx="42" cy="34" r="1.6"/><circle cx="42" cy="40" r="1.6"/>
+        </g>
+        <circle cx="62" cy="34" r="5" fill="#86EFAC"/>
+        <g fill="#86EFAC">
+          <rect x="79" y="30" width="4" height="8" rx="2"/>
+          <rect x="87" y="24" width="4" height="20" rx="2"/>
+          <rect x="95" y="28" width="4" height="12" rx="2"/>
+          <rect x="103" y="22" width="4" height="24" rx="2"/>
+          <rect x="111" y="29" width="4" height="10" rx="2"/>
+        </g>
+        <text x="123" y="38" font-size="10.5" font-weight="700" fill="#E6E0E9">In ascolto...</text>
+        <rect x="195" y="22" width="42" height="24" rx="12" fill="#064E3B" stroke="rgba(134,239,172,.45)"/>
+        <text x="216" y="37" text-anchor="middle" font-size="7.5" font-weight="700" fill="#86EFAC">CASUAL</text>
+        <circle cx="251" cy="34" r="9" fill="#2B2930" stroke="#49454F"/>
+        <line x1="247" y1="34" x2="255" y2="34" stroke="#CAC4D0" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M258 52 L252 58 L264 58" fill="none" stroke="#49454F" stroke-width="1.2"/>
+        <circle cx="250" cy="84" r="20" fill="#1D1B20" stroke="rgba(134,239,172,.5)" stroke-width="1.4"/>
+        <g fill="#86EFAC">
+          <rect x="243" y="81" width="3.4" height="7" rx="1.7"/>
+          <rect x="248.3" y="75" width="3.4" height="18" rx="1.7"/>
+          <rect x="253.6" y="79" width="3.4" height="11" rx="1.7"/>
+        </g>
+        <text x="196" y="76" text-anchor="end" font-size="9" fill="#9A9CA8">Clic sull'icona</text>
+        <text x="196" y="89" text-anchor="end" font-size="9" fill="#9A9CA8">per riespandere</text>
+      </svg>
+      <p>Pillola Material 3 trascinabile e minimizzabile in una semplice icona circolare con stato animato.</p>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="badge green">Gratis</span>
+      <h4>Groq LPU</h4>
+      <p>Whisper Turbo + LLM con selezione automatica dei modelli attivi. Latenza intorno a 200 ms. Consigliato per iniziare.</p>
+    </div>
+    <div class="card">
+      <span class="badge sky">Gratis</span>
+      <h4>Google Gemini</h4>
+      <p>Audio multimodale: trascrizione e formattazione in un'unica chiamata tramite AI Studio.</p>
+    </div>
+    <div class="card">
+      <span class="badge amber">A consumo</span>
+      <h4>OpenAI</h4>
+      <p>Whisper-1 + GPT-4o-mini. Carichi credito e paghi solo i token usati: ideale per uso intenso.</p>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <div class="bar"></div>
+    <h3>Come funziona</h3>
+    <small>quattro passi, zero server intermediari</small>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1</b><h4>Parli</h4><p>Tocca la bolla o premi F8. Tieni premuto per il push-to-talk.</p></div>
+    <div class="step"><b>2</b><h4>Trascrizione</h4><p>L'audio va al provider scelto: Groq, Gemini o OpenAI.</p></div>
+    <div class="step"><b>3</b><h4>Rifinitura</h4><p>L'LLM corregge, punteggia, divide in paragrafi e applica lo stile.</p></div>
+    <div class="step"><b>4</b><h4>Inserimento</h4><p>Testo nel campo attivo su Android, incolla con Ctrl+V su Windows.</p></div>
+  </div>
+
+  <div class="section-title">
+    <div class="bar"></div>
+    <h3>Perché OpenFlow</h3>
+    <small>tutto quello che serve, senza abbonamento</small>
+  </div>
+  <div class="feature-list">
+    <div class="feature"><span class="tick">◆</span><span><b>Dynamic Island</b> — bolla agganciata al foro fotocamera, zero root (Android).</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Pillola minimizzabile</b> — si riduce a icona e non ruba mai il focus (Windows).</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Push-to-talk e annulla</b> — tieni premuto per parlare, scorri in basso per annullare.</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Chiavi al sicuro</b> — Android usa il Keystore cifrato, nessun server intermediario.</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Glossario personale</b> — nomi, brand e termini tecnici sempre scritti correttamente.</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Diagnostica integrata</b> — dump log, cronologia offline e aggiornamenti in-app.</span></div>
+  </div>
+
+  <div class="callout">
+    <div>
+      <h4>Un solo progetto, due piattaforme</h4>
+      <p>Stessa pipeline IA, stessa privacy, stesso vocabolario personalizzato. Configura la chiave una volta e detti ovunque.</p>
+    </div>
+    <div class="url">github.com/Bocelli/OpenFlow</div>
+  </div>
+
+  <footer>
+    <span>OpenFlow v1.1.0 · Brochure ufficiale</span>
+    <span>Progetto non affiliato a Wispr Flow, Groq, Google o OpenAI</span>
+  </footer>
+</section>
+
+<!-- ===================== PAGE 2 ===================== -->
+<section class="page">
+  <div class="glow"></div>
+
+  <header>
+    <div class="brand">
+      <div class="logo"><i></i><i></i><i></i></div>
+      <div>
+        <h1>Guida rapida</h1>
+        <small>Installazione e uso su Android e Windows</small>
+      </div>
+    </div>
+    <div class="pill-meta">Scarica da GitHub Releases</div>
+  </header>
+
+  <div class="section-title" style="margin-top:16px">
+    <div class="bar"></div>
+    <h3>Prima di iniziare: prendi una chiave API</h3>
+  </div>
+  <div class="grid-3" style="margin-top:0">
+    <div class="card">
+      <span class="badge green">Consigliato · Gratis</span>
+      <h4>Groq</h4>
+      <p>1. Apri <b>console.groq.com/keys</b><br>2. Crea una API key<br>3. Copiala e incollala in OpenFlow</p>
+    </div>
+    <div class="card">
+      <span class="badge sky">Gratis</span>
+      <h4>Google Gemini</h4>
+      <p>1. Apri <b>aistudio.google.com/app/apikey</b><br>2. Crea una chiave<br>3. Incollala in OpenFlow</p>
+    </div>
+    <div class="card">
+      <span class="badge amber">A consumo</span>
+      <h4>OpenAI</h4>
+      <p>1. Apri <b>platform.openai.com/api-keys</b><br>2. Crea una chiave<br>3. Aggiungi credito sul tuo account</p>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:16px">
+    <div class="panel">
+      <div class="panel-head"><span class="os-dot a"></span><h4>Android <small>Android 8+</small></h4></div>
+      <ol>
+        <li><b>Installa l'APK</b> <span style="font-family:Consolas,monospace">releases/OpenFlow-Release-C-NotchDocked.apk</span> e consenti l'installazione da questa fonte.</li>
+        <li><b>Avvia la configurazione guidata</b>: scegli il provider e incolla la chiave API.</li>
+        <li><b>Concedi i permessi</b>: Accessibilità OpenFlow, Microfono, Overlay e Batteria senza limiti. Segui la guida anti-chiusura per il tuo produttore.</li>
+        <li><b>Personalizza il glossario</b> con nomi propri e termini tecnici.</li>
+        <li><b>Centra la bolla</b> sul foro fotocamera con il pulsante “Centra su Foro”.</li>
+      </ol>
+      <div class="chips">
+        <span class="chip">Zero root</span>
+        <span class="chip">Keystore cifrato</span>
+        <span class="chip">Storia offline 50 voci</span>
+        <span class="chip">Dump log integrato</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span class="os-dot w"></span><h4>Windows <small>Windows 10 / 11</small></h4></div>
+      <ol>
+        <li><b>Esegui l'installer</b> <span style="font-family:Consolas,monospace">releases/desktop/OpenFlow-Setup-v1.1.0.exe</span>. Se SmartScreen avvisa, scegli “Ulteriori informazioni → Esegui comunque”.</li>
+        <li><b>Al primo avvio</b> scegli il provider, incolla la chiave e premi “Verifica Connessione IA”.</li>
+        <li><b>Detta con F8</b> (Toggle o Push-to-Talk) dentro qualsiasi applicazione.</li>
+        <li><b>Trascina la pillola</b> dove vuoi: si aggancia ai bordi.</li>
+        <li><b>Minimizzala</b> con il pulsante – a destra: diventa un'icona; un clic la riespande.</li>
+      </ol>
+      <div class="chips">
+        <span class="chip">Non ruba il focus</span>
+        <span class="chip">Tray + avvio automatico</span>
+        <span class="chip">4 stili al volo</span>
+        <span class="chip">Log rotante</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <div class="bar"></div>
+    <h3>Comandi e gesti</h3>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-head"><span class="os-dot a"></span><h4>Bolla Android</h4></div>
+      <table>
+        <tr><th>Gesto</th><th>Azione</th></tr>
+        <tr><td>Tocco singolo</td><td>Avvia la registrazione; tocca di nuovo per fermare e inserire</td></tr>
+        <tr><td>Tocco lungo</td><td>Push-to-talk: tieni premuto mentre parli, rilascia per inserire</td></tr>
+        <tr><td>Doppio tocco</td><td>Cambia stile al volo</td></tr>
+        <tr><td>Trascina in basso</td><td>Annulla registrazione o elaborazione</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span class="os-dot w"></span><h4>Pillola Windows</h4></div>
+      <table>
+        <tr><th>Comando</th><th>Azione</th></tr>
+        <tr><td>F8</td><td>Avvia/ferma (Toggle) o tieni premuto (Push-to-Talk)</td></tr>
+        <tr><td>Chip a destra</td><td>Cicla Casual → Formale → Sintesi → Tecnico</td></tr>
+        <tr><td>Pulsante –</td><td>Riduce la pillola a icona</td></tr>
+        <tr><td>Clic sull'icona</td><td>Riespande la pillola</td></tr>
+        <tr><td>Doppio clic</td><td>Apre le Impostazioni</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <div class="bar"></div>
+    <h3>Risoluzione problemi rapidi</h3>
+  </div>
+  <div class="panel">
+    <table>
+      <tr><th>Problema</th><th>Soluzione</th></tr>
+      <tr><td>La bolla Android non compare</td><td>Controlla Accessibilità, Overlay e Microfono in “Stato Sistema &amp; Permessi”, poi premi “Mostra Ora”</td></tr>
+      <tr><td>Android chiude OpenFlow in background</td><td>Disattiva l'ottimizzazione batteria e segui la guida del tuo produttore (Xiaomi, Samsung, OPPO, ecc.)</td></tr>
+      <tr><td>Errore 404 o 429 su Groq</td><td>OpenFlow sceglie da solo un modello attivo del tuo account; controlla la chiave e i limiti del piano</td></tr>
+      <tr><td>Su Windows l'incolla non arriva</td><td>Se l'app di destinazione è eseguita come amministratore, avvia OpenFlow come amministratore</td></tr>
+      <tr><td>Nessun audio o “Silenzio rilevato”</td><td>Prova il microfono con “Test Volume Microfono” e abbassa la soglia VAD nelle Impostazioni</td></tr>
+    </table>
+  </div>
+
+  <footer>
+    <span>OpenFlow v1.1.0 · Guida rapida</span>
+    <span>Wispr Flow, Groq, Google Gemini e OpenAI sono marchi dei rispettivi proprietari</span>
+  </footer>
+</section>
+
+<!-- ===================== PAGE 3 ===================== -->
+<section class="page">
+  <div class="glow"></div>
+
+  <header>
+    <div class="brand">
+      <div class="logo"><i></i><i></i><i></i></div>
+      <div>
+        <h1>Stili, privacy e download</h1>
+        <small>Tutto quello che resta da sapere</small>
+      </div>
+    </div>
+    <div class="pill-meta">v1.1.0</div>
+  </header>
+
+  <div class="section-title" style="margin-top:16px">
+    <div class="bar"></div>
+    <h3>Stili di scrittura</h3>
+    <small>cambiali con un tocco o dal menu tray</small>
+  </div>
+  <div class="feature-list">
+    <div class="feature"><span class="tick">◆</span><span><b>Naturale</b> — chat e messaggi, paragrafi per argomento, tono personale.</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Whisper Diretto</b> — solo trascrizione, latenza minima (Android).</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Professionale / Email</b> — comunicazioni formali e ordinate.</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Appunti &amp; Elenchi</b> — punti chiave, diretto al risultato.</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Prompt per LLM</b> — trasforma il parlato in un prompt efficace (Android).</span></div>
+    <div class="feature"><span class="tick">◆</span><span><b>Tecnico</b> — preserva codice, comandi e variabili (Windows).</span></div>
+  </div>
+
+  <div class="callout" style="margin-top:18px">
+    <div>
+      <h4>Privacy al primo posto</h4>
+      <p>Nessun server OpenFlow memorizza la tua voce. L'audio viene eliminato dal dispositivo dopo l'elaborazione. Su Android overlay e inserimento sono bloccati su app bancarie, password manager e campi password. Su Windows le chiavi sono nel tuo profilo utente: proteggile.</p>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:16px">
+    <div class="panel">
+      <div class="panel-head"><span class="os-dot a"></span><h4>Sicurezza Android</h4></div>
+      <div class="feature-list" style="grid-template-columns:1fr">
+        <div class="feature"><span class="tick">◆</span><span>Chiavi API e preferenze in <b>EncryptedSharedPreferences</b> (Keystore hardware quando disponibile).</span></div>
+        <div class="feature"><span class="tick">◆</span><span>Bolla nascosta su <b>app bancarie, password manager e campi password</b>.</span></div>
+        <div class="feature"><span class="tick">◆</span><span>Cronologia locale delle ultime <b>50 trascrizioni</b>, svuotabile in ogni momento.</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span class="os-dot w"></span><h4>Sicurezza Windows</h4></div>
+      <div class="feature-list" style="grid-template-columns:1fr">
+        <div class="feature"><span class="tick">◆</span><span>Configurazione in <b>%USERPROFILE%\.openflow\config.json</b>, nessuna telemetria.</span></div>
+        <div class="feature"><span class="tick">◆</span><span>Appunti salvati e <b>ripristinati</b> dopo l'incolla automatico.</span></div>
+        <div class="feature"><span class="tick">◆</span><span>Log applicativo rotante in <b>openflow.log</b> per la diagnostica.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-bottom:4px">
+    <div class="bar"></div>
+    <h3>Download e documentazione</h3>
+  </div>
+  <table>
+    <tr><th>Risorsa</th><th>Percorso</th></tr>
+    <tr><td>Android APK</td><td><span class="url" style="font-size:10px;padding:4px 7px">releases/OpenFlow-Release-C-NotchDocked.apk</span></td></tr>
+    <tr><td>Windows Setup</td><td><span class="url" style="font-size:10px;padding:4px 7px">releases/desktop/OpenFlow-Setup-v1.1.0.exe</span></td></tr>
+    <tr><td>Guida completa</td><td><span class="url" style="font-size:10px;padding:4px 7px">README.md · desktop/README.md</span></td></tr>
+    <tr><td>Repository</td><td><span class="url" style="font-size:10px;padding:4px 7px">github.com/Bocelli/OpenFlow</span></td></tr>
+  </table>
+
+  <footer>
+    <span>OpenFlow v1.1.0 · Dettatura vocale IA open source</span>
+    <span>Wispr Flow, Groq, Google Gemini e OpenAI sono marchi dei rispettivi proprietari</span>
+  </footer>
+</section>
+
+</body>
+</html>

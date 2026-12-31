@@ -1,7 +1,7 @@
 {
-  "versionCode": 8,
-  "versionName": "1.0.8",
-  "releaseNotes": "• Supporto completo e fix per ColorOS / OxygenOS (OnePlus, OPPO, Realme)\n• Nuovo pulsante intelligente '🎯 Centra su Foro': allineamento hardware automatico tramite DisplayCutout al punch-hole (anche laterale es. OnePlus 8T a -210dp)\n• Algoritmo di espansione alare adattivo: previene qualsiasi taglio fuori schermo della capsula quando è ancorata negli angoli\n• Riconoscimento istantaneo delle tastiere di sistema (IME attivo, Baidu Oppo, Sogou, SwiftKey, Gboard, Honeyboard)\n• Isteresi di transizione a 1200ms per azzerare sfarfallii e nascondimenti a scatti su ColorOS\n• Pulizia del Registro Diagnostico dai falsi allarmi dei log di debug proprietari OEM",
+  "versionCode": 9,
+  "versionName": "1.1.0",
+  "releaseNotes": "• Versione 1.1.0: revisione completa del codice e della documentazione\n• Annullamento automatico di registrazione ed elaborazione quando lo schermo si spegne\n• Fix del permesso microfono nella procedura di configurazione guidata (stato aggiornato subito)\n• Il vocabolario personalizzato predefinito non contiene più nomi personali\n• Il filtro anti-allucinazione non scarta più la parola 'Ciao' detta da sola\n• Guida completa e brochure aggiornate con istruzioni per Android e Windows",
   "downloadUrl": "https://raw.githubusercontent.com/Bocelli/OpenFlow/main/releases/OpenFlow-Release-C-NotchDocked.apk",
   "githubReleaseUrl": "https://github.com/Bocelli/OpenFlow/releases/latest"
 }

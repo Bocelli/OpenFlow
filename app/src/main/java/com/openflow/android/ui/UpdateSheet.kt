@@ -57,7 +57,7 @@ fun UpdateSheet(
             null
         }
     }
-    val currentVersionName = packageInfo?.versionName ?: "1.0.2"
+    val currentVersionName = packageInfo?.versionName ?: "1.1.0"
     val currentVersionCode = if (packageInfo != null) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) packageInfo.longVersionCode.toInt() else packageInfo.versionCode
     } else 2

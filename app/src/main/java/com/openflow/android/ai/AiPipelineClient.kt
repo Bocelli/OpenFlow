@@ -543,7 +543,6 @@ class AiPipelineClient(private val prefs: PreferencesManager) {
             "thanks for watching",
             "please subscribe",
             "like and subscribe",
-            "ciao",
             "buona visione"
         )
 

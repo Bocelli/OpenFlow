@@ -644,7 +644,7 @@ fun MainSettingsScreen(
                             customVocabulary = it
                             prefs.customVocabulary = it
                         },
-                        placeholder = { Text("Michele, OpenFlow, Wispr Flow, 5800X3D...") },
+                        placeholder = { Text("OpenFlow, Groq, Gemini, 5800X3D...") },
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 4,
                         colors = OutlinedTextFieldDefaults.colors(
@@ -667,13 +667,13 @@ fun MainSettingsScreen(
                             fontSize = 11.sp,
                             color = TextMuted
                         )
-                        if (customVocabulary != "Michele, OpenFlow, Wispr Flow, Antigravity") {
+                        if (customVocabulary != PreferencesManager.DEFAULT_CUSTOM_VOCABULARY) {
                             Text(
                                 text = "Ripristina predefiniti",
                                 fontSize = 11.sp,
                                 color = StatusEmerald,
                                 modifier = Modifier.clickable {
-                                    val defaultVocab = "Michele, OpenFlow, Wispr Flow, Antigravity"
+                                    val defaultVocab = PreferencesManager.DEFAULT_CUSTOM_VOCABULARY
                                     customVocabulary = defaultVocab
                                     prefs.customVocabulary = defaultVocab
                                 }
@@ -1068,7 +1068,7 @@ fun MainSettingsScreen(
                             }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "v${context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.0.2"} • Verifica release e scarica l'APK",
+                                text = "v${context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.1.0"} • Verifica release e scarica l'APK",
                                 color = TextSecondary,
                                 fontSize = 12.sp
                             )

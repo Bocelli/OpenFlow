@@ -75,8 +75,12 @@ class FlowAccessibilityService : AccessibilityService() {
         override fun onReceive(context: android.content.Context?, intent: android.content.Intent?) {
             when (intent?.action) {
                 android.content.Intent.ACTION_SCREEN_OFF -> {
-                    Log.d(TAG, "Screen OFF ricevuto: disattivazione overlay per risparmio energetico e prevenzione timeout display")
+                    Log.d(TAG, "Screen OFF ricevuto: annullo registrazione/elaborazione e disattivo l'overlay")
                     mainHandler.removeCallbacks(hideBubbleRunnable)
+                    currentProcessingJob?.cancel()
+                    currentProcessingJob = null
+                    stopAudioRecordService()
+                    audioRecorder.cancelRecording()
                     bubbleOverlay?.onScreenOff()
                 }
                 android.content.Intent.ACTION_SCREEN_ON, android.content.Intent.ACTION_USER_PRESENT -> {
