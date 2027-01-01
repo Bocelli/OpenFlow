@@ -13,7 +13,48 @@ from PySide6.QtWidgets import (
 )
 
 from ..audio_recorder import AudioRecorder
-from .theme import build_stylesheet, TEXT_SECONDARY, TEXT_MUTED
+from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
+
+from .theme import build_stylesheet, AMBER, ON_AMBER, RED, SURFACE, TEXT, TEXT_SECONDARY, TEXT_MUTED
+
+
+def _message_pixmap(kind: str) -> QPixmap:
+    """Icona 32x32 per i riquadri di messaggio: cerchio ambra (info/avviso) o rosso (errore)."""
+    pix = QPixmap(32, 32)
+    pix.fill(Qt.transparent)
+    p = QPainter(pix)
+    p.setRenderHint(QPainter.Antialiasing)
+    color = RED if kind == "error" else AMBER
+    if kind == "info":
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor(AMBER))
+        p.drawEllipse(QRectF(3, 3, 26, 26))
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor(ON_AMBER))
+        p.drawEllipse(QPointF(16, 10.5), 1.9, 1.9)
+        p.setPen(QPen(QColor(ON_AMBER), 2.8, Qt.SolidLine, Qt.RoundCap))
+        p.drawLine(QPointF(16, 15), QPointF(16, 23))
+    else:
+        p.setPen(QPen(QColor(color), 2.0))
+        p.setBrush(Qt.NoBrush)
+        p.drawEllipse(QRectF(3, 3, 26, 26))
+        p.setPen(QPen(QColor(color), 2.6, Qt.SolidLine, Qt.RoundCap))
+        p.drawLine(QPointF(16, 9.5), QPointF(16, 17.5))
+        p.drawEllipse(QPointF(16, 22.5), 1.6, 1.6)
+    p.end()
+    return pix
+
+
+def show_message(parent, kind: str, title: str, text: str):
+    """Sostituisce QMessageBox.information/critical/warning con icona e stile coerenti."""
+    box = QMessageBox(parent)
+    box.setWindowTitle(title)
+    box.setText(text)
+    box.setIconPixmap(_message_pixmap(kind))
+    box.setStandardButtons(QMessageBox.Ok)
+    box.setStyleSheet(build_stylesheet())
+    box.exec()
 
 
 class SettingsDialog(QDialog):
@@ -186,19 +227,19 @@ class SettingsDialog(QDialog):
                 res, err = self.ai_client._polish_groq("prova di test", "Rispondi OK")
                 if err:
                     raise Exception(err)
-                QMessageBox.information(self, "Groq", f"Groq risponde. Modello usato: {best_model}")
+                show_message(self, "info", "Groq", f"Groq risponde. Modello usato: {best_model}")
             elif prov == "gemini":
                 res, err = self.ai_client._polish_gemini("test", "Rispondi OK")
                 if err:
                     raise Exception(err)
-                QMessageBox.information(self, "Gemini", "Gemini risponde.")
+                show_message(self, "info", "Gemini", "Gemini risponde.")
             elif prov == "openai":
                 res, err = self.ai_client._polish_openai("test", "Rispondi OK")
                 if err:
                     raise Exception(err)
-                QMessageBox.information(self, "OpenAI", "OpenAI risponde.")
+                show_message(self, "info", "OpenAI", "OpenAI risponde.")
         except Exception as e:
-            QMessageBox.critical(self, "Connessione non riuscita", f"Impossibile connettersi al provider:\n{e}")
+            show_message(self, "error", "Connessione non riuscita", f"Impossibile connettersi al provider:\n{e}")
         finally:
             self.btn_test_api.setText("Verifica connessione")
             self.btn_test_api.setEnabled(True)
@@ -257,7 +298,7 @@ class SettingsDialog(QDialog):
         self.config.set("island_position", "top")
         if self.island:
             self.island.reset_to_default_position("top")
-        QMessageBox.information(self, "Posizione ripristinata", "La pillola è tornata in alto al centro.")
+        show_message(self, "info", "Posizione ripristinata", "La pillola è tornata in alto al centro.")
 
     # =========================================================================
     # TAB 3: AUDIO & MICROFONO
@@ -344,7 +385,7 @@ class SettingsDialog(QDialog):
                 self.btn_test_mic.setText("Ferma prova")
             else:
                 self.test_recorder = None
-                QMessageBox.warning(self, "Errore", "Impossibile aprire il microfono selezionato.")
+                show_message(self, "warning", "Microfono", "Impossibile aprire il microfono selezionato.")
 
     # =========================================================================
     # TAB 4: TASTI & TRIGGER

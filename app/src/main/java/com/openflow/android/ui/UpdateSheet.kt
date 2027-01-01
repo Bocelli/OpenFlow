@@ -139,7 +139,7 @@ fun UpdateSheet(
                     .padding(vertical = 10.dp)
                     .width(36.dp)
                     .height(4.dp)
-                    .background(Color.White.copy(alpha = 0.2f), CircleShape)
+                    .background(HairlineBorderFocus, CircleShape)
             )
         }
     ) {
@@ -166,7 +166,7 @@ fun UpdateSheet(
                         Icon(
                             imageVector = Icons.Default.CloudDownload,
                             contentDescription = null,
-                            tint = Color(0xFF38BDF8),
+                            tint = Accent,
                             modifier = Modifier.size(24.dp)
                         )
                     }
@@ -206,7 +206,7 @@ fun UpdateSheet(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         CircularProgressIndicator(
-                            color = Color(0xFF38BDF8),
+                            color = Accent,
                             strokeWidth = 3.dp,
                             modifier = Modifier.size(40.dp)
                         )
@@ -282,31 +282,19 @@ fun UpdateSheet(
                             .border(1.dp, HairlineBorderFocus, RoundedCornerShape(12.dp))
                             .padding(20.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column {
-                                Text(
-                                    text = "Nuova versione disponibile",
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Accent
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = "v${info.versionName} (build ${info.versionCode})",
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = TextPrimary
-                                )
-                            }
+                        Column {
                             Text(
-                                text = "Nuova versione",
-                                color = Accent,
+                                text = "Aggiornamento disponibile",
                                 fontSize = 12.sp,
-                                fontWeight = FontWeight.Medium
+                                fontWeight = FontWeight.Medium,
+                                color = Accent
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = "v${info.versionName} (build ${info.versionCode})",
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = TextPrimary
                             )
                         }
 
@@ -326,7 +314,7 @@ fun UpdateSheet(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(max = 160.dp)
-                                .background(CardElevated, RoundedCornerShape(10.dp))
+                                .background(CardElevated, RoundedCornerShape(8.dp))
                                 .padding(12.dp)
                                 .verticalScroll(rememberScrollState())
                         ) {
@@ -359,7 +347,7 @@ fun UpdateSheet(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = "Scarica e installa",
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 fontSize = 15.sp
                             )
                         }
@@ -481,14 +469,14 @@ fun UpdateSheet(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(CardBg, RoundedCornerShape(12.dp))
-                            .border(1.dp, Color(0xFFEF4444).copy(alpha = 0.4f), RoundedCornerShape(12.dp))
+                            .border(1.dp, Danger.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
                             .padding(20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Icon(
                             imageVector = Icons.Default.Warning,
                             contentDescription = null,
-                            tint = Color(0xFFEF4444),
+                            tint = Danger,
                             modifier = Modifier.size(36.dp)
                         )
                         Spacer(modifier = Modifier.height(12.dp))

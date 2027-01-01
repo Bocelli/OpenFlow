@@ -74,7 +74,7 @@ fun LogDumpSheet(
                     .width(36.dp)
                     .height(4.dp)
                     .clip(RoundedCornerShape(2.dp))
-                    .background(CardHighlight)
+                    .background(HairlineBorderFocus)
             )
         }
     ) {
@@ -95,8 +95,8 @@ fun LogDumpSheet(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Diagnostica",
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Medium,
                         color = TextPrimary
                     )
                     Text(
@@ -200,7 +200,7 @@ fun LogDumpSheet(
                     },
                     modifier = Modifier.weight(1f),
                     enabled = !isLoading && logContent.isNotBlank(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = CardHighlight),
                     border = androidx.compose.foundation.BorderStroke(1.dp, HairlineBorderFocus)
                 ) {
@@ -214,7 +214,7 @@ fun LogDumpSheet(
                     Text(
                         text = "Condividi log",
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Medium,
                         color = TextPrimary
                     )
                 }
@@ -223,12 +223,12 @@ fun LogDumpSheet(
                     onClick = {
                         if (logContent.isNotBlank()) {
                             clipboard?.setPrimaryClip(ClipData.newPlainText("OpenFlow Diagnostic Log", logContent))
-                            Toast.makeText(context, "Log copiato negli appunti!", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "Log copiato negli appunti", Toast.LENGTH_SHORT).show()
                         }
                     },
                     modifier = Modifier.weight(1f),
                     enabled = !isLoading && logContent.isNotBlank(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = CardElevated),
                     border = androidx.compose.foundation.BorderStroke(1.dp, HairlineBorder)
                 ) {
@@ -242,7 +242,7 @@ fun LogDumpSheet(
                     Text(
                         text = "Copia testo",
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Medium,
                         color = TextSecondary
                     )
                 }
@@ -254,7 +254,7 @@ fun LogDumpSheet(
                     .fillMaxWidth()
                     .weight(1f)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(CardElevated)
+                    .background(FieldBg)
                     .border(1.dp, HairlineBorder, RoundedCornerShape(8.dp))
                     .padding(12.dp)
             ) {
@@ -262,7 +262,7 @@ fun LogDumpSheet(
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             CircularProgressIndicator(
-                                color = Success,
+                                color = Accent,
                                 modifier = Modifier.size(28.dp),
                                 strokeWidth = 2.5.dp
                             )
@@ -282,7 +282,7 @@ fun LogDumpSheet(
                         text = logContent,
                         fontFamily = FontFamily.Monospace,
                         fontSize = 10.5.sp,
-                        color = Color(0xFFA1A1AA),
+                        color = TextSecondary,
                         lineHeight = 15.sp,
                         modifier = Modifier
                             .fillMaxSize()

@@ -1351,6 +1351,7 @@ fun BatteryOptimizationGuideDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = CardBg,
+        tonalElevation = 0.dp,
         titleContentColor = TextPrimary,
         textContentColor = TextSecondary,
         shape = RoundedCornerShape(16.dp),
@@ -1445,7 +1446,7 @@ fun BatteryOptimizationGuideDialog(
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = step,
+                                text = step.replace(Regex("^\\d+\\.\\s*"), ""),
                                 fontSize = 12.sp,
                                 color = TextPrimary,
                                 lineHeight = 17.sp
@@ -1492,7 +1493,7 @@ fun BatteryOptimizationGuideDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Chiudi", color = Accent, fontWeight = FontWeight.Medium)
+                Text("Chiudi", color = TextSecondary, fontWeight = FontWeight.Medium)
             }
         }
     )

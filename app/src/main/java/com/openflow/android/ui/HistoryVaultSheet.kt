@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -54,7 +55,7 @@ fun HistoryVaultSheet(
                     .width(36.dp)
                     .height(4.dp)
                     .clip(RoundedCornerShape(2.dp))
-                    .background(CardHighlight)
+                    .background(HairlineBorderFocus)
             )
         }
     ) {
@@ -108,7 +109,9 @@ fun HistoryVaultSheet(
 
             if (items.isEmpty()) {
                 Box(
-                    modifier = Modifier.fillMaxSize().padding(bottom = 60.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 56.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -120,7 +123,7 @@ fun HistoryVaultSheet(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.DeleteOutline,
+                                imageVector = Icons.Default.History,
                                 contentDescription = null,
                                 tint = TextMuted,
                                 modifier = Modifier.size(24.dp)
@@ -151,7 +154,7 @@ fun HistoryVaultSheet(
                             item = item,
                             onCopy = {
                                 clipboard?.setPrimaryClip(ClipData.newPlainText("Trascrizione OpenFlow", item.text))
-                                Toast.makeText(context, "Copiato negli appunti!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "Copiato negli appunti", Toast.LENGTH_SHORT).show()
                             },
                             onDelete = {
                                 historyManager.delete(item.id)
@@ -250,7 +253,7 @@ private fun HistoryItemCard(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(6.dp))
-                    .background(CardHighlight)
+                    .background(HairlineBorderFocus)
                     .clickable { onCopy() }
                     .padding(horizontal = 10.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -262,7 +265,7 @@ private fun HistoryItemCard(
                     modifier = Modifier.size(13.dp)
                 )
                 Spacer(modifier = Modifier.width(5.dp))
-                Text("Copia", fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                Text("Copia", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
             }
 
             Spacer(modifier = Modifier.width(8.dp))
