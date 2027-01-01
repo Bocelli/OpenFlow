@@ -28,8 +28,8 @@ enum class ApiProvider(val displayName: String, val baseUrl: String, val asrMode
 
 enum class PromptPreset(val title: String, val description: String, val prompt: String) {
             NATURAL(
-        title = "Naturale (Spontaneo per Chat)",
-        description = "Logico, corretto e ordinato: paragrafi per argomento, correzione attiva dei refusi e tono vivo.",
+        title = "Naturale",
+        description = "Corregge, ordina e sistema il parlato per chat e messaggi.",
         prompt = """
             Sei il motore di editing vocale intelligente di OpenFlow (in stile Wispr Flow).
             Il tuo compito non è una trascrizione passiva: devi applicare LOGICA, COMPRENSIONE CONTESTUALE e CORREZIONE ATTIVA per trasformare il flusso di coscienza del parlato in un testo scritto ordinato, logico, scorrevole e di facile lettura.
@@ -71,13 +71,13 @@ enum class PromptPreset(val title: String, val description: String, val prompt: 
         """.trimIndent()
     ),
     RAW_WHISPER(
-        title = "Whisper Diretto (Latenza Zero ~200ms)",
-        description = "Trascrizione pura istantanea senza riscrittura IA (massima fedeltà e velocità).",
+        title = "Whisper diretto",
+        description = "Trascrizione pura, senza riscrittura. Massima fedeltà.",
         prompt = ""
     ),
     PROFESSIONAL(
-        title = "Professionale / Email",
-        description = "Registro formale, paragrafi strutturati, ideale per comunicazioni aziendali.",
+        title = "Professionale",
+        description = "Tono formale e paragrafi ordinati per email e documenti.",
         prompt = """
             Sei un editor vocale professionista per comunicazioni aziendali e formali.
             Trasforma il parlato grezzo in una comunicazione scritta impeccabile, cortese, chiara e ben strutturata.
@@ -92,8 +92,8 @@ enum class PromptPreset(val title: String, val description: String, val prompt: 
         """.trimIndent()
     ),
     BULLETS(
-        title = "Appunti & Elenchi Puntati",
-        description = "Organizza il parlato in punti chiave chiari e leggibili.",
+        title = "Elenchi",
+        description = "Trasforma il parlato in punti chiave.",
         prompt = """
             Riorganizza il discorso trascritto in un elenco puntato chiaro, conciso e leggibile (bullet points).
             Estrai i punti salienti eliminando ridondanze e intercalari.
@@ -101,8 +101,8 @@ enum class PromptPreset(val title: String, val description: String, val prompt: 
         """.trimIndent()
     ),
     AI_PROMPT(
-        title = "Prompt per LLM",
-        description = "Ottimizza la dettatura per trasformarla in un prompt efficace per ChatGPT/Claude.",
+        title = "Prompt",
+        description = "Riscrive la dettatura come prompt per un modello AI.",
         prompt = """
             Riformula il pensiero dettato in una richiesta (prompt) chiara, esplicita, strutturata ed efficace per un modello di intelligenza artificiale.
             Restituisci ESCLUSIVAMENTE il prompt risultante senza prefazioni.

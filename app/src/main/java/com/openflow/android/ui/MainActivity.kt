@@ -63,18 +63,22 @@ import com.openflow.android.service.FlowAccessibilityService
 import com.openflow.android.util.DeviceBrand
 import com.openflow.android.util.PowerOptimizationHelper
 
-// Swiss Minimalist & Modern Technical Dark Palette (Anti-Slop)
-val CanvasBg = Color(0xFF0C0D0F)
-val CardBg = Color(0xFF141519)
-val CardElevated = Color(0xFF1B1C22)
-val CardHighlight = Color(0xFF242630)
-val HairlineBorder = Color(0xFF23252E)
-val HairlineBorderFocus = Color(0xFF3E4150)
-val TextPrimary = Color(0xFFF1F1F3)
-val TextSecondary = Color(0xFF8F919C)
-val TextMuted = Color(0xFF5A5C66)
-val StatusEmerald = Color(0xFF10B981)
-val StatusAmber = Color(0xFFF59E0B)
+// Banco di registrazione: grafite caldo, alluminio spento, un accento ambra.
+val CanvasBg = Color(0xFF121110)
+val CardBg = Color(0xFF1A1917)
+val CardElevated = Color(0xFF232220)
+val CardHighlight = Color(0xFF2E2B27)
+val FieldBg = Color(0xFF151413)
+val HairlineBorder = Color(0xFF2C2A27)
+val HairlineBorderFocus = Color(0xFF3A3733)
+val TextPrimary = Color(0xFFF2EFE9)
+val TextSecondary = Color(0xFFB0AAA2)
+val TextMuted = Color(0xFF857F77)
+val Accent = Color(0xFFE8A45C)
+val AccentContainer = Color(0xFF2A2118)
+val OnAccent = Color(0xFF1E1408)
+val Success = Color(0xFF7FB89A)
+val Danger = Color(0xFFE5695F)
 
 class MainActivity : ComponentActivity() {
 
@@ -126,7 +130,7 @@ fun OpenFlowTheme(content: @Composable () -> Unit) {
         background = CanvasBg,
         surface = CardBg,
         primary = TextPrimary,
-        secondary = StatusEmerald,
+        secondary = Accent,
         onBackground = TextPrimary,
         onSurface = TextPrimary
     )
@@ -210,68 +214,49 @@ fun MainSettingsScreen(
             TopAppBar(
                 title = {
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
+                        modifier = Modifier.fillMaxWidth().padding(end = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Row(
-                                modifier = Modifier
-                                    .size(34.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(CardHighlight)
-                                    .border(1.dp, HairlineBorder, RoundedCornerShape(10.dp)),
-                                horizontalArrangement = Arrangement.Center,
+                                modifier = Modifier.height(20.dp),
+                                horizontalArrangement = Arrangement.spacedBy(3.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Box(modifier = Modifier.width(3.dp).height(10.dp).clip(RoundedCornerShape(1.5.dp)).background(TextSecondary))
-                                Spacer(modifier = Modifier.width(3.dp))
-                                Box(modifier = Modifier.width(3.dp).height(18.dp).clip(RoundedCornerShape(1.5.dp)).background(TextPrimary))
-                                Spacer(modifier = Modifier.width(3.dp))
+                                Box(modifier = Modifier.width(3.dp).height(7.dp).clip(RoundedCornerShape(1.5.dp)).background(TextSecondary))
                                 Box(modifier = Modifier.width(3.dp).height(13.dp).clip(RoundedCornerShape(1.5.dp)).background(TextSecondary))
+                                Box(modifier = Modifier.width(3.dp).height(20.dp).clip(RoundedCornerShape(1.5.dp)).background(Accent))
+                                Box(modifier = Modifier.width(3.dp).height(13.dp).clip(RoundedCornerShape(1.5.dp)).background(TextSecondary))
+                                Box(modifier = Modifier.width(3.dp).height(7.dp).clip(RoundedCornerShape(1.5.dp)).background(TextSecondary))
                             }
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(
                                     text = "OpenFlow",
-                                    fontSize = 17.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = TextPrimary,
-                                    letterSpacing = (-0.3).sp
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = TextPrimary
                                 )
                                 Text(
-                                    text = "Wispr Voice Engine",
+                                    text = "Dettatura vocale",
                                     fontSize = 11.sp,
                                     color = TextMuted
                                 )
                             }
                         }
 
-                        // Status Badge in Top Bar
                         val isFullyConfigured = hasAccessibilityPermission && hasMicPermission && isBatteryOptIgnored
-                        val statusBg = if (isFullyConfigured) StatusEmerald.copy(alpha = 0.12f) else StatusAmber.copy(alpha = 0.12f)
-                        val statusText = if (isFullyConfigured) StatusEmerald else StatusAmber
+                        val statusColor = if (isFullyConfigured) Success else Accent
 
-                        Row(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(20.dp))
-                                .background(statusBg)
-                                .border(1.dp, statusText.copy(alpha = 0.25f), RoundedCornerShape(20.dp))
-                                .padding(horizontal = 9.dp, vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(6.dp)
-                                    .clip(CircleShape)
-                                    .background(statusText)
-                            )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(statusColor))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = if (isFullyConfigured) "Pronto" else "Permessi",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = statusText
+                                text = if (isFullyConfigured) "Pronto" else "Mancano permessi",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = statusColor
                             )
                         }
                     }
@@ -280,7 +265,7 @@ fun MainSettingsScreen(
                     IconButton(onClick = { showHistoryVault = true }) {
                         Icon(
                             imageVector = Icons.Default.History,
-                            contentDescription = "History Vault",
+                            contentDescription = "Cronologia",
                             tint = TextSecondary,
                             modifier = Modifier.size(22.dp)
                         )
@@ -295,7 +280,7 @@ fun MainSettingsScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             // Banner aggiornamento disponibile
             availableUpdate?.let { info ->
@@ -304,9 +289,9 @@ fun MainSettingsScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { showUpdateSheet = true },
-                        color = StatusEmerald.copy(alpha = 0.15f),
-                        shape = RoundedCornerShape(14.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, StatusEmerald.copy(alpha = 0.5f))
+                        color = AccentContainer,
+                        shape = RoundedCornerShape(12.dp),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Accent.copy(alpha = 0.35f))
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -315,19 +300,19 @@ fun MainSettingsScreen(
                             Icon(
                                 imageVector = Icons.Default.CloudDownload,
                                 contentDescription = null,
-                                tint = StatusEmerald,
-                                modifier = Modifier.size(24.dp)
+                                tint = Accent,
+                                modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Nuova Versione Disponibile (v${info.versionName})",
-                                    fontWeight = FontWeight.Bold,
-                                    color = StatusEmerald,
-                                    fontSize = 13.sp
+                                    text = "Nuova versione v${info.versionName}",
+                                    fontWeight = FontWeight.Medium,
+                                    color = TextPrimary,
+                                    fontSize = 14.sp
                                 )
                                 Text(
-                                    text = "Tocca per scaricare e installare con 1 tocco",
+                                    text = "Tocca per scaricare e installare",
                                     color = TextSecondary,
                                     fontSize = 12.sp
                                 )
@@ -335,7 +320,7 @@ fun MainSettingsScreen(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
-                                tint = StatusEmerald,
+                                tint = Accent,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -357,8 +342,8 @@ fun MainSettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Bolla Fluttuante",
-                                fontWeight = FontWeight.SemiBold,
+                                text = "Bolla fluttuante",
+                                fontWeight = FontWeight.Medium,
                                 color = TextPrimary,
                                 fontSize = 15.sp
                             )
@@ -376,7 +361,7 @@ fun MainSettingsScreen(
                         Spacer(modifier = Modifier.width(12.dp))
 
                         TactileButton(
-                            text = "Mostra Ora",
+                            text = "Mostra",
                             onClick = {
                                 val service = FlowAccessibilityService.instance
                                 if (service != null) {
@@ -387,7 +372,7 @@ fun MainSettingsScreen(
                                     if (autoRestored) {
                                         Toast.makeText(
                                             context,
-                                            "⚡ OpenFlow ripristinato automaticamente!",
+                                            "OpenFlow ripristinato.",
                                             Toast.LENGTH_SHORT
                                         ).show()
                                     } else {
@@ -410,15 +395,15 @@ fun MainSettingsScreen(
 
             // 2. Sezione Motore IA & Segmented Control
             item {
-                SectionHeader(title = "MOTORE INTELLIGENZA ARTIFICIALE")
-                Spacer(modifier = Modifier.height(6.dp))
+                SectionHeader(title = "Motore")
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(CardBg)
-                        .border(1.dp, HairlineBorder, RoundedCornerShape(14.dp))
+                        .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
@@ -456,7 +441,7 @@ fun MainSettingsScreen(
                                 }
                             }
                         },
-                        label = { Text("Chiave API ${activeProvider.displayName}") },
+                        label = { Text("Chiave API") },
                         placeholder = {
                             Text(
                                 when (activeProvider) {
@@ -490,7 +475,7 @@ fun MainSettingsScreen(
                                                             ApiProvider.GEMINI -> { geminiKey = pasted; prefs.geminiKey = pasted }
                                                             ApiProvider.OPENAI -> { openAiKey = pasted; prefs.openAiKey = pasted }
                                                         }
-                                                        Toast.makeText(context, "Chiave incollata!", Toast.LENGTH_SHORT).show()
+                                                        Toast.makeText(context, "Chiave incollata", Toast.LENGTH_SHORT).show()
                                                     }
                                                 }
                                             }
@@ -511,22 +496,22 @@ fun MainSettingsScreen(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = HairlineBorderFocus,
                             unfocusedBorderColor = HairlineBorder,
-                            focusedContainerColor = CardElevated,
-                            unfocusedContainerColor = CardElevated,
+                            focusedContainerColor = FieldBg,
+                            unfocusedContainerColor = FieldBg,
                             focusedLabelColor = TextPrimary,
                             unfocusedLabelColor = TextSecondary,
                             cursorColor = TextPrimary
                         ),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(8.dp)
                     )
 
                     // Minimal metadata caption
                     val providerDesc = when (activeProvider) {
-                        ApiProvider.GROQ -> "⚡ 100% Gratis • Latenza ~200ms su chip LPU (console.groq.com)"
-                        ApiProvider.GEMINI -> "🌟 100% Gratis • Trascrizione multimodale God-Tier (aistudio.google.com)"
-                        ApiProvider.OPENAI -> "👑 Motore originale Wispr Flow (~0.003$ per vocale, platform.openai.com)"
+                        ApiProvider.GROQ -> "Gratis. Risposta in circa 200 ms con il chip LPU. Chiave su console.groq.com"
+                        ApiProvider.GEMINI -> "Gratis con AI Studio. Trascrizione multimodale. Chiave su aistudio.google.com"
+                        ApiProvider.OPENAI -> "A pagamento, circa 0,003 $ per dettatura. Chiave su platform.openai.com"
                     }
-                    Text(text = providerDesc, fontSize = 11.sp, color = TextSecondary)
+                    Text(text = providerDesc, fontSize = 12.sp, color = TextSecondary, lineHeight = 16.sp)
 
                     HorizontalDivider(color = HairlineBorder.copy(alpha = 0.6f), thickness = 1.dp)
 
@@ -537,8 +522,8 @@ fun MainSettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Lingua Dettatura",
-                            fontSize = 13.sp,
+                            text = "Lingua",
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = TextPrimary
                         )
@@ -550,8 +535,8 @@ fun MainSettingsScreen(
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
-                                        .background(if (isSel) CardHighlight else Color.Transparent)
-                                        .border(1.dp, if (isSel) HairlineBorderFocus else HairlineBorder, RoundedCornerShape(6.dp))
+                                        .background(if (isSel) AccentContainer else Color.Transparent)
+                                        .border(1.dp, if (isSel) Accent else HairlineBorder, RoundedCornerShape(6.dp))
                                         .clickable {
                                             selectedLanguage = code
                                             prefs.language = code
@@ -561,8 +546,8 @@ fun MainSettingsScreen(
                                 ) {
                                     Text(
                                         text = label,
-                                        fontSize = 11.sp,
-                                        fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal,
+                                        fontSize = 12.sp,
+                                        fontWeight = if (isSel) FontWeight.Medium else FontWeight.Normal,
                                         color = if (isSel) TextPrimary else TextSecondary
                                     )
                                 }
@@ -574,8 +559,8 @@ fun MainSettingsScreen(
 
             // 3. Stile di Scrittura & Preset
             item {
-                SectionHeader(title = "STILE EDITORIALE")
-                Spacer(modifier = Modifier.height(6.dp))
+                SectionHeader(title = "Stile")
+                Spacer(modifier = Modifier.height(8.dp))
 
                 PresetSelector(
                     activePreset = activePreset,
@@ -588,8 +573,8 @@ fun MainSettingsScreen(
 
             // 4. Permessi & Integrazione Sistema
             item {
-                SectionHeader(title = "STATO SISTEMA & PERMESSI")
-                Spacer(modifier = Modifier.height(6.dp))
+                SectionHeader(title = "Permessi")
+                Spacer(modifier = Modifier.height(8.dp))
 
                 SystemStatusCard(
                     hasAccessibility = hasAccessibilityPermission,
@@ -619,20 +604,20 @@ fun MainSettingsScreen(
 
             // 5. Vocabolario Personalizzato (Glossary)
             item {
-                SectionHeader(title = "VOCABOLARIO PERSONALIZZATO")
-                Spacer(modifier = Modifier.height(6.dp))
+                SectionHeader(title = "Vocabolario")
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(CardBg)
-                        .border(1.dp, HairlineBorder, RoundedCornerShape(14.dp))
+                        .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = "Termini, brand, modelli hardware e nomi che non devono mai essere storpiati dai modelli Whisper o LLM (separati da virgole).",
+                        text = "Nomi, marchi e termini tecnici da non storpiare. Separati da virgola.",
                         fontSize = 12.sp,
                         color = TextSecondary,
                         lineHeight = 16.5.sp
@@ -644,17 +629,17 @@ fun MainSettingsScreen(
                             customVocabulary = it
                             prefs.customVocabulary = it
                         },
-                        placeholder = { Text("OpenFlow, Groq, Gemini, 5800X3D...") },
+                        placeholder = { Text("OpenFlow, Groq, Gemini, Ryzen...") },
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 4,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = HairlineBorderFocus,
                             unfocusedBorderColor = HairlineBorder,
-                            focusedContainerColor = CardElevated,
-                            unfocusedContainerColor = CardElevated,
+                            focusedContainerColor = FieldBg,
+                            unfocusedContainerColor = FieldBg,
                             cursorColor = TextPrimary
                         ),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(8.dp)
                     )
 
                     Row(
@@ -663,15 +648,16 @@ fun MainSettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Iniettato in Whisper prompt & LLM",
-                            fontSize = 11.sp,
+                            text = "Passato a Whisper e al modello",
+                            fontSize = 12.sp,
                             color = TextMuted
                         )
                         if (customVocabulary != PreferencesManager.DEFAULT_CUSTOM_VOCABULARY) {
                             Text(
-                                text = "Ripristina predefiniti",
-                                fontSize = 11.sp,
-                                color = StatusEmerald,
+                                text = "Ripristina",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = Accent,
                                 modifier = Modifier.clickable {
                                     val defaultVocab = PreferencesManager.DEFAULT_CUSTOM_VOCABULARY
                                     customVocabulary = defaultVocab
@@ -685,20 +671,20 @@ fun MainSettingsScreen(
 
             // 6. Opzioni Comportamento
             item {
-                SectionHeader(title = "COMPORTAMENTO OVERLAY")
-                Spacer(modifier = Modifier.height(6.dp))
+                SectionHeader(title = "Bolla")
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(CardBg)
-                        .border(1.dp, HairlineBorder, RoundedCornerShape(14.dp))
+                        .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
                         .padding(horizontal = 16.dp, vertical = 10.dp)
                 ) {
                     SwitchSettingRow(
-                        title = "Mostra solo su campi di testo",
-                        subtitle = "Nasconde la bolla quando la tastiera non è attiva",
+                        title = "Solo su campi di testo",
+                        subtitle = "Nasconde la bolla se la tastiera non è attiva",
                         checked = showOnlyWhenFocused,
                         onCheckedChange = {
                             showOnlyWhenFocused = it
@@ -714,8 +700,8 @@ fun MainSettingsScreen(
                     HorizontalDivider(color = HairlineBorder.copy(alpha = 0.6f), thickness = 1.dp)
 
                     SwitchSettingRow(
-                        title = "Stealth Mode (Auto-dim)",
-                        subtitle = "Sfuma l'opacità al 28% dopo 3.5s in idle per non coprire i contenuti",
+                        title = "Modalità discreta",
+                        subtitle = "Abbassa l'opacità dopo 3,5 s di pausa",
                         checked = stealthModeEnabled,
                         onCheckedChange = {
                             stealthModeEnabled = it
@@ -726,8 +712,8 @@ fun MainSettingsScreen(
                     HorizontalDivider(color = HairlineBorder.copy(alpha = 0.6f), thickness = 1.dp)
 
                     SwitchSettingRow(
-                        title = "Feedback Aptico",
-                        subtitle = "Vibrazione tattile discreta all'avvio e rilascio",
+                        title = "Vibrazione",
+                        subtitle = "Un tocco tattile all'avvio e al rilascio",
                         checked = hapticEnabled,
                         onCheckedChange = {
                             hapticEnabled = it
@@ -739,25 +725,25 @@ fun MainSettingsScreen(
 
             // Calibrazione Dynamic Island
             item {
-                SectionHeader(title = "CALIBRAZIONE DYNAMIC ISLAND")
-                Spacer(modifier = Modifier.height(6.dp))
+                SectionHeader(title = "Calibrazione")
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(CardBg)
-                        .border(1.dp, HairlineBorder, RoundedCornerShape(14.dp))
+                        .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
                         .padding(horizontal = 16.dp, vertical = 14.dp)
                 ) {
                     Text(
-                        text = "Allineamento Verticale (Su / Giù)",
+                        text = "Allineamento verticale",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = TextPrimary
                     )
                     Text(
-                        text = "Offset Y: ${notchOffsetY.toInt()} dp (regola finemente l'altezza sul notch)",
+                        text = "Offset Y: ${notchOffsetY.toInt()} dp",
                         fontSize = 12.sp,
                         color = TextSecondary
                     )
@@ -777,7 +763,7 @@ fun MainSettingsScreen(
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CardElevated)
                         ) {
-                            Text("▲ Su (-1dp)", color = TextPrimary, fontSize = 13.sp)
+                            Text("Su (-1 dp)", color = TextPrimary, fontSize = 13.sp)
                         }
                         Button(
                             onClick = {
@@ -790,7 +776,7 @@ fun MainSettingsScreen(
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CardElevated)
                         ) {
-                            Text("▼ Giù (+1dp)", color = TextPrimary, fontSize = 13.sp)
+                            Text("Giù (+1 dp)", color = TextPrimary, fontSize = 13.sp)
                         }
                     }
 
@@ -799,7 +785,7 @@ fun MainSettingsScreen(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Text(
-                        text = "Allineamento Orizzontale (Sinistra / Destra)",
+                        text = "Allineamento orizzontale",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = TextPrimary
@@ -815,9 +801,9 @@ fun MainSettingsScreen(
                             color = TextSecondary
                         )
                         Text(
-                            text = if (notchOffsetX < -25f) "Angolo Sinistro (OnePlus/Oppo)" else if (notchOffsetX > 25f) "Angolo Destro" else "Centro",
+                            text = if (notchOffsetX < -25f) "Angolo sinistro" else if (notchOffsetX > 25f) "Angolo destro" else "Centro",
                             fontSize = 11.sp,
-                            color = if (notchOffsetX != 0f) StatusEmerald else TextMuted
+                            color = if (notchOffsetX != 0f) Accent else TextMuted
                         )
                     }
                     Spacer(modifier = Modifier.height(8.dp))
@@ -834,7 +820,7 @@ fun MainSettingsScreen(
                                     notchOffsetX = rounded
                                     prefs.notchOffsetX = rounded
                                     FlowAccessibilityService.instance?.updateNotchPosition()
-                                    Toast.makeText(context, "🎯 Allineato su foro fotocamera (${rounded.toInt()} dp)", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "Allineato al foro (${rounded.toInt()} dp)", Toast.LENGTH_SHORT).show()
                                 } else {
                                     Toast.makeText(context, "Foro fotocamera non rilevato via hardware. Usa i tasti manuali.", Toast.LENGTH_SHORT).show()
                                 }
@@ -843,7 +829,7 @@ fun MainSettingsScreen(
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CardHighlight)
                         ) {
-                            Text("🎯 Centra su Foro", color = StatusEmerald, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text("Allinea al foro", color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                         }
 
                         Button(
@@ -857,7 +843,7 @@ fun MainSettingsScreen(
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CardElevated)
                         ) {
-                            Text("Centro (0 dp)", color = TextPrimary, fontSize = 12.sp)
+                            Text("Centro", color = TextPrimary, fontSize = 12.sp)
                         }
                     }
 
@@ -891,7 +877,7 @@ fun MainSettingsScreen(
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CardElevated)
                         ) {
-                            Text("◀ -1", color = TextPrimary, fontSize = 12.sp)
+                            Text("-1", color = TextPrimary, fontSize = 12.sp)
                         }
                         Button(
                             onClick = {
@@ -904,7 +890,7 @@ fun MainSettingsScreen(
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CardElevated)
                         ) {
-                            Text("+1 ▶", color = TextPrimary, fontSize = 12.sp)
+                            Text("+1", color = TextPrimary, fontSize = 12.sp)
                         }
                         Button(
                             onClick = {
@@ -927,15 +913,15 @@ fun MainSettingsScreen(
 
             // 7. Strumenti & Guida
             item {
-                SectionHeader(title = "STRUMENTI & GUIDA")
-                Spacer(modifier = Modifier.height(6.dp))
+                SectionHeader(title = "Strumenti")
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(CardBg)
-                        .border(1.dp, HairlineBorder, RoundedCornerShape(14.dp))
+                        .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
                         .padding(horizontal = 16.dp, vertical = 6.dp)
                 ) {
                     Row(
@@ -948,14 +934,14 @@ fun MainSettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "History Vault (Cronologia Trascrizioni)",
+                                text = "Cronologia",
                                 fontWeight = FontWeight.Medium,
                                 color = TextPrimary,
                                 fontSize = 14.sp
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Consulta, copia o elimina gli ultimi 50 vocali salvati offline",
+                                text = "Ultimi 50 vocali salvati offline. Copia o elimina.",
                                 color = TextSecondary,
                                 fontSize = 12.sp
                             )
@@ -980,14 +966,14 @@ fun MainSettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Rivedi Configurazione Guidata",
+                                text = "Configurazione guidata",
                                 fontWeight = FontWeight.Medium,
                                 color = TextPrimary,
                                 fontSize = 14.sp
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Riapri la procedura passo-passo e la guida ai gesti della bolla",
+                                text = "Rivedi i passaggi e i gesti della bolla",
                                 color = TextSecondary,
                                 fontSize = 12.sp
                             )
@@ -1012,14 +998,14 @@ fun MainSettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Diagnostica & Dump Log",
+                                text = "Diagnostica",
                                 fontWeight = FontWeight.Medium,
                                 color = TextPrimary,
                                 fontSize = 14.sp
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Genera e invia il report di sistema e logcat per identificare bug",
+                                text = "Genera un report di sistema e logcat",
                                 color = TextSecondary,
                                 fontSize = 12.sp
                             )
@@ -1045,30 +1031,24 @@ fun MainSettingsScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    text = "Aggiornamenti GitHub",
+                                    text = "Aggiornamenti",
                                     fontWeight = FontWeight.Medium,
                                     color = TextPrimary,
                                     fontSize = 14.sp
                                 )
                                 if (availableUpdate != null) {
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Surface(
-                                        color = StatusEmerald,
-                                        shape = RoundedCornerShape(4.dp)
-                                    ) {
-                                        Text(
-                                            text = "UPDATE",
-                                            color = Color.Black,
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
-                                        )
-                                    }
+                                    Text(
+                                        text = "Nuova versione",
+                                        color = Accent,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Medium
+                                    )
                                 }
                             }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "v${context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.1.0"} • Verifica release e scarica l'APK",
+                                text = "v${context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.1.0"} · Controlla release e scarica l'APK",
                                 color = TextSecondary,
                                 fontSize = 12.sp
                             )
@@ -1076,7 +1056,7 @@ fun MainSettingsScreen(
                         Icon(
                             imageVector = Icons.Default.CloudDownload,
                             contentDescription = null,
-                            tint = if (availableUpdate != null) StatusEmerald else TextSecondary,
+                            tint = if (availableUpdate != null) Accent else TextSecondary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -1121,10 +1101,9 @@ fun MainSettingsScreen(
 fun SectionHeader(title: String) {
     Text(
         text = title,
-        color = TextMuted,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 1.sp
+        color = TextSecondary,
+        fontSize = 12.sp,
+        fontWeight = FontWeight.Medium
     )
 }
 
@@ -1135,9 +1114,9 @@ fun TactileCard(
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(CardBg)
-            .border(1.dp, HairlineBorder, RoundedCornerShape(14.dp))
+            .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
     ) {
         content()
     }
@@ -1148,34 +1127,19 @@ fun TactileButton(
     text: String,
     onClick: () -> Unit
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val isPressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.95f else 1f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMedium),
-        label = "button_scale"
-    )
-
     Box(
         modifier = Modifier
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
-            .clip(RoundedCornerShape(9.dp))
-            .background(CardHighlight)
-            .border(1.dp, HairlineBorderFocus, RoundedCornerShape(9.dp))
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null
-            ) { onClick() }
-            .padding(horizontal = 14.dp, vertical = 9.dp),
+            .clip(RoundedCornerShape(8.dp))
+            .background(CardElevated)
+            .border(1.dp, HairlineBorderFocus, RoundedCornerShape(8.dp))
+            .clickable { onClick() }
+            .padding(horizontal = 14.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
             fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Medium,
             color = TextPrimary
         )
     }
@@ -1187,57 +1151,45 @@ fun ProviderSegmentedBar(
     onProviderSelected: (ApiProvider) -> Unit
 ) {
     val providers = listOf(
-        Triple(ApiProvider.GROQ, "Groq", "Free LPU"),
-        Triple(ApiProvider.GEMINI, "Gemini", "Free AI Studio"),
-        Triple(ApiProvider.OPENAI, "OpenAI", "Wispr Nativo")
+        Triple(ApiProvider.GROQ, "Groq", "Gratis"),
+        Triple(ApiProvider.GEMINI, "Gemini", "Gratis"),
+        Triple(ApiProvider.OPENAI, "OpenAI", "A pagamento")
     )
     val selectedIndex = providers.indexOfFirst { it.first == selectedProvider }.coerceAtLeast(0)
 
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(CardElevated)
-            .border(1.dp, HairlineBorder, RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(8.dp))
+            .background(FieldBg)
+            .border(1.dp, HairlineBorder, RoundedCornerShape(8.dp))
             .padding(3.dp)
     ) {
         val tabWidth = maxWidth / providers.size
         val indicatorOffset by animateDpAsState(
             targetValue = tabWidth * selectedIndex,
-            animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMediumLow),
+            animationSpec = tween(160),
             label = "tab_slide"
         )
 
-        // Pillola mobile animata
         Box(
             modifier = Modifier
                 .offset(x = indicatorOffset)
                 .width(tabWidth)
                 .fillMaxHeight()
-                .clip(RoundedCornerShape(8.dp))
-                .background(CardHighlight)
-                .border(1.dp, HairlineBorderFocus, RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(6.dp))
+                .background(CardElevated)
+                .border(1.dp, HairlineBorderFocus, RoundedCornerShape(6.dp))
         )
 
         Row(modifier = Modifier.fillMaxWidth()) {
             providers.forEach { (provider, label, sub) ->
                 val isSelected = provider == selectedProvider
-                val interactionSource = remember { MutableInteractionSource() }
-                val isPressed by interactionSource.collectIsPressedAsState()
-                val scale by animateFloatAsState(targetValue = if (isPressed) 0.96f else 1f, label = "tab_press")
-
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .graphicsLayer {
-                            scaleX = scale
-                            scaleY = scale
-                        }
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable(
-                            interactionSource = interactionSource,
-                            indication = null
-                        ) { onProviderSelected(provider) }
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable { onProviderSelected(provider) }
                         .padding(vertical = 8.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -1250,8 +1202,8 @@ fun ProviderSegmentedBar(
                         )
                         Text(
                             text = sub,
-                            fontSize = 10.sp,
-                            color = if (isSelected) StatusEmerald else TextMuted
+                            fontSize = 11.sp,
+                            color = if (isSelected) Accent else TextMuted
                         )
                     }
                 }
@@ -1268,16 +1220,13 @@ fun PresetSelector(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(CardBg)
-            .border(1.dp, HairlineBorder, RoundedCornerShape(14.dp))
+            .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
     ) {
         val presets = PromptPreset.values()
         presets.forEachIndexed { index, preset ->
             val isSelected = preset == activePreset
-            val interactionSource = remember { MutableInteractionSource() }
-            val isPressed by interactionSource.collectIsPressedAsState()
-            val scale by animateFloatAsState(targetValue = if (isPressed) 0.985f else 1f, label = "preset_scale")
             val bgColor by animateColorAsState(
                 targetValue = if (isSelected) CardElevated else Color.Transparent,
                 animationSpec = tween(150),
@@ -1287,24 +1236,16 @@ fun PresetSelector(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .graphicsLayer {
-                        scaleX = scale
-                        scaleY = scale
-                    }
                     .background(bgColor)
-                    .clickable(
-                        interactionSource = interactionSource,
-                        indication = null
-                    ) { onPresetSelected(preset) }
-                    .padding(horizontal = 16.dp, vertical = 13.dp),
+                    .clickable { onPresetSelected(preset) }
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Indicatore di selezione minimal
                 Box(
                     modifier = Modifier
-                        .size(7.dp)
+                        .size(6.dp)
                         .clip(CircleShape)
-                        .background(if (isSelected) StatusEmerald else TextMuted.copy(alpha = 0.4f))
+                        .background(if (isSelected) Accent else TextMuted.copy(alpha = 0.5f))
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -1327,14 +1268,14 @@ fun PresetSelector(
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = null,
-                        tint = TextPrimary,
+                        tint = Accent,
                         modifier = Modifier.size(16.dp)
                     )
                 }
             }
 
             if (index < presets.size - 1) {
-                HorizontalDivider(color = HairlineBorder.copy(alpha = 0.6f), thickness = 1.dp)
+                HorizontalDivider(color = HairlineBorder, thickness = 1.dp)
             }
         }
     }
@@ -1356,43 +1297,43 @@ fun SystemStatusCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(CardBg)
-            .border(1.dp, HairlineBorder, RoundedCornerShape(14.dp))
+            .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
     ) {
         StatusRow(
-            title = "Accessibilità OpenFlow",
-            subtitle = "Intercetta i campi testo e inserisce la trascrizione",
+            title = "Accessibilità",
+            subtitle = "Legge i campi di testo e inserisce la trascrizione",
             isGranted = hasAccessibility,
             onClick = onOpenAccessibility
         )
-        HorizontalDivider(color = HairlineBorder.copy(alpha = 0.6f), thickness = 1.dp)
+        HorizontalDivider(color = HairlineBorder, thickness = 1.dp)
         StatusRow(
-            title = "Microfono ad Alta Fedeltà",
-            subtitle = "Cattura l'audio con DSP di cancellazione rumore",
+            title = "Microfono",
+            subtitle = "Registra la voce",
             isGranted = hasMic,
             onClick = onRequestMic
         )
-        HorizontalDivider(color = HairlineBorder.copy(alpha = 0.6f), thickness = 1.dp)
+        HorizontalDivider(color = HairlineBorder, thickness = 1.dp)
         StatusRow(
-            title = "Sovrapposizione Overlay",
-            subtitle = "Consente alla bolla di fluttuare sopra le altre app",
+            title = "Sovrapposizione",
+            subtitle = "Mostra la bolla sopra le altre app",
             isGranted = hasOverlay,
             onClick = onRequestOverlay
         )
-        HorizontalDivider(color = HairlineBorder.copy(alpha = 0.6f), thickness = 1.dp)
+        HorizontalDivider(color = HairlineBorder, thickness = 1.dp)
         StatusRow(
-            title = "Esenzione Batteria Standard (Doze)",
-            subtitle = "Consente l'esecuzione senza restrizioni a livello Android",
+            title = "Batteria",
+            subtitle = "Evita che Android chiuda il servizio in standby",
             isGranted = isBatteryOptIgnored,
             onClick = onRequestBatteryOpt
         )
-        HorizontalDivider(color = HairlineBorder.copy(alpha = 0.6f), thickness = 1.dp)
+        HorizontalDivider(color = HairlineBorder, thickness = 1.dp)
         StatusRow(
-            title = "⚡ Ottimizzazione ${brand.title.substringBefore(" (")}",
-            subtitle = "Guida e configurazione anti-chiusura per il tuo dispositivo",
+            title = "Ottimizzazione ${brand.title.substringBefore(" (")}",
+            subtitle = "Guida anti-chiusura per il tuo dispositivo",
             isGranted = false,
-            actionText = "Guida & Setup",
+            actionText = "Apri guida",
             onClick = onOpenBrandGuide
         )
     }
@@ -1409,57 +1350,38 @@ fun BatteryOptimizationGuideDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = CardElevated,
+        containerColor = CardBg,
         titleContentColor = TextPrimary,
         textContentColor = TextSecondary,
-        shape = RoundedCornerShape(18.dp),
-        modifier = Modifier.border(1.dp, HairlineBorderFocus, RoundedCornerShape(18.dp)),
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier.border(1.dp, HairlineBorder, RoundedCornerShape(16.dp)),
         title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(30.dp)
-                        .clip(CircleShape)
-                        .background(StatusEmerald.copy(alpha = 0.15f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Bolt,
-                        contentDescription = null,
-                        tint = StatusEmerald,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = "Guida Standby & Anti-Kill",
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextPrimary
-                )
-            }
+            Text(
+                text = "Standby e chiusura forzata",
+                fontSize = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = TextPrimary
+            )
         },
         text = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "Alcuni produttori chiudono aggressivamente le app in background anche con i permessi attivi. Ecco i passaggi consigliati per evitare freeze:",
-                    fontSize = 12.sp,
+                    text = "Alcuni produttori chiudono le app in background anche con i permessi attivi. Ecco i passaggi per evitare blocchi.",
+                    fontSize = 13.sp,
                     color = TextSecondary,
-                    lineHeight = 16.5.sp
+                    lineHeight = 18.sp
                 )
 
-                // Brand Selector Row
                 Text(
-                    text = "PRODUTTORE SELEZIONATO",
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextMuted,
-                    letterSpacing = 0.5.sp
+                    text = "Produttore",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = TextSecondary
                 )
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1470,50 +1392,44 @@ fun BatteryOptimizationGuideDialog(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSelected) StatusEmerald.copy(alpha = 0.18f) else CardHighlight)
-                                .border(
-                                    1.dp,
-                                    if (isSelected) StatusEmerald else HairlineBorder,
-                                    RoundedCornerShape(8.dp)
-                                )
+                                .background(if (isSelected) AccentContainer else CardElevated)
+                                .border(1.dp, if (isSelected) Accent else HairlineBorder, RoundedCornerShape(8.dp))
                                 .clickable { selectedBrand = b }
-                                .padding(horizontal = 9.dp, vertical = 5.dp)
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
                         ) {
                             Text(
                                 text = b.title.substringBefore(" (").substringBefore(" /"),
-                                fontSize = 11.sp,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isSelected) StatusEmerald else TextPrimary
+                                fontSize = 12.sp,
+                                fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                                color = if (isSelected) TextPrimary else TextSecondary
                             )
                         }
                     }
                 }
 
-                // Brand Summary Card
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .background(CardBg)
+                        .background(CardElevated)
                         .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
                         .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
                         text = selectedBrand.title,
-                        fontSize = 13.5.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
                         color = TextPrimary
                     )
                     Text(
                         text = selectedBrand.summary,
-                        fontSize = 11.5.sp,
+                        fontSize = 12.sp,
                         color = TextSecondary,
-                        lineHeight = 16.sp
+                        lineHeight = 17.sp
                     )
                 }
 
-                // Steps Checklist
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     selectedBrand.steps.forEach { step ->
                         Row(
@@ -1522,41 +1438,37 @@ fun BatteryOptimizationGuideDialog(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .padding(top = 4.dp)
-                                    .size(5.dp)
+                                    .padding(top = 7.dp)
+                                    .size(4.dp)
                                     .clip(CircleShape)
-                                    .background(StatusEmerald)
+                                    .background(Accent)
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = step,
-                                fontSize = 11.5.sp,
+                                fontSize = 12.sp,
                                 color = TextPrimary,
-                                lineHeight = 16.5.sp
+                                lineHeight = 17.sp
                             )
                         }
                     }
                 }
 
-                // Action Button: Open Manufacturer Settings
                 Button(
                     onClick = {
                         PowerOptimizationHelper.openManufacturerSettings(context, selectedBrand)
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = CardHighlight),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, HairlineBorderFocus)
+                    shape = RoundedCornerShape(8.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = OnAccent)
                 ) {
                     Text(
-                        text = "Apri Impostazioni di Sistema",
-                        fontSize = 12.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = TextPrimary
+                        text = "Apri le impostazioni di sistema",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
 
-                // Link DontKillMyApp
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1570,9 +1482,9 @@ fun BatteryOptimizationGuideDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Consulta la guida DontKillMyApp.com ↗",
-                        fontSize = 11.sp,
-                        color = StatusEmerald,
+                        text = "Guida DontKillMyApp",
+                        fontSize = 12.sp,
+                        color = Accent,
                         fontWeight = FontWeight.Medium
                     )
                 }
@@ -1580,7 +1492,7 @@ fun BatteryOptimizationGuideDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Chiudi", color = TextPrimary, fontWeight = FontWeight.SemiBold)
+                Text("Chiudi", color = Accent, fontWeight = FontWeight.Medium)
             }
         }
     )
@@ -1591,50 +1503,44 @@ fun StatusRow(
     title: String,
     subtitle: String,
     isGranted: Boolean,
-    actionText: String = "Abilita",
+    actionText: String = "Attiva",
     onClick: () -> Unit
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = !isGranted) { onClick() }
-            .padding(horizontal = 16.dp, vertical = 13.dp),
+            .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.Medium, color = TextPrimary, fontSize = 14.sp)
-            Spacer(modifier = Modifier.height(1.dp))
-            Text(subtitle, color = TextMuted, fontSize = 12.sp)
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(subtitle, color = TextSecondary, fontSize = 12.sp)
         }
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         if (isGranted) {
-            Row(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(StatusEmerald.copy(alpha = 0.12f))
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(5.dp)
+                        .size(6.dp)
                         .clip(CircleShape)
-                        .background(StatusEmerald)
+                        .background(Success)
                 )
-                Spacer(modifier = Modifier.width(5.dp))
-                Text("Attivo", color = StatusEmerald, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Attivo", color = Success, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             }
         } else {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(CardHighlight)
+                    .background(CardElevated)
                     .border(1.dp, HairlineBorderFocus, RoundedCornerShape(8.dp))
                     .clickable { onClick() }
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
             ) {
-                Text(actionText, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                Text(actionText, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
             }
         }
     }
@@ -1650,26 +1556,26 @@ fun SwitchSettingRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.Medium, color = TextPrimary, fontSize = 14.sp)
-            Spacer(modifier = Modifier.height(1.dp))
-            Text(subtitle, color = TextMuted, fontSize = 12.sp)
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(subtitle, color = TextSecondary, fontSize = 12.sp)
         }
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = TextPrimary,
-                checkedTrackColor = CardHighlight,
-                checkedBorderColor = HairlineBorderFocus,
+                checkedThumbColor = OnAccent,
+                checkedTrackColor = Accent,
+                checkedBorderColor = Accent,
                 uncheckedThumbColor = TextMuted,
                 uncheckedTrackColor = CardElevated,
-                uncheckedBorderColor = HairlineBorder
+                uncheckedBorderColor = HairlineBorderFocus
             )
         )
     }

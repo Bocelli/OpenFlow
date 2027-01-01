@@ -98,7 +98,7 @@ fun OnboardingWizard(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Configurazione OpenFlow",
+                            text = "Configurazione",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = TextPrimary
@@ -153,7 +153,7 @@ fun OnboardingWizard(
                             .weight(1f)
                             .height(3.dp)
                             .clip(RoundedCornerShape(1.5.dp))
-                            .background(if (isActive) StatusEmerald else CardElevated)
+                            .background(if (isActive) Accent else CardElevated)
                     )
                 }
             }
@@ -215,18 +215,17 @@ fun OnboardingWizard(
                             onComplete()
                         }
                     },
-                    modifier = Modifier.fillMaxWidth().height(50.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = CardHighlight),
-                    shape = RoundedCornerShape(12.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, HairlineBorderFocus)
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = OnAccent),
+                    shape = RoundedCornerShape(8.dp)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center
                     ) {
                         Text(
-                            text = if (currentStep < totalSteps - 1) "Continua" else "Inizia a Usare OpenFlow 🚀",
-                            color = TextPrimary,
+                            text = if (currentStep < totalSteps - 1) "Continua" else "Inizia a usare OpenFlow",
+                            color = OnAccent,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -235,7 +234,7 @@ fun OnboardingWizard(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
-                                tint = TextPrimary,
+                                tint = OnAccent,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -254,63 +253,57 @@ private fun OnboardingStepWelcome() {
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        // OpenFlow Acoustic Wave Visual
+        // Marchio: cinque tacche, quella centrale ambra
         Row(
-            modifier = Modifier
-                .size(54.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(CardHighlight)
-                .border(1.dp, HairlineBorderFocus, RoundedCornerShape(16.dp)),
-            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier.height(28.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(modifier = Modifier.width(4.dp).height(14.dp).clip(RoundedCornerShape(2.dp)).background(TextSecondary))
-            Spacer(modifier = Modifier.width(4.dp))
-            Box(modifier = Modifier.width(4.dp).height(26.dp).clip(RoundedCornerShape(2.dp)).background(TextPrimary))
-            Spacer(modifier = Modifier.width(4.dp))
-            Box(modifier = Modifier.width(4.dp).height(18.dp).clip(RoundedCornerShape(2.dp)).background(TextSecondary))
+            Box(modifier = Modifier.width(4.dp).height(9.dp).clip(RoundedCornerShape(2.dp)).background(TextSecondary))
+            Box(modifier = Modifier.width(4.dp).height(17.dp).clip(RoundedCornerShape(2.dp)).background(TextSecondary))
+            Box(modifier = Modifier.width(4.dp).height(28.dp).clip(RoundedCornerShape(2.dp)).background(Accent))
+            Box(modifier = Modifier.width(4.dp).height(17.dp).clip(RoundedCornerShape(2.dp)).background(TextSecondary))
+            Box(modifier = Modifier.width(4.dp).height(9.dp).clip(RoundedCornerShape(2.dp)).background(TextSecondary))
         }
 
         Text(
-            text = "Scrittura vocale God-Tier.\nPrivata, veloce, tua.",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
+            text = "Parla. Il testo è già pulito.",
+            fontSize = 26.sp,
+            fontWeight = FontWeight.SemiBold,
             color = TextPrimary,
-            lineHeight = 30.sp,
-            letterSpacing = (-0.5).sp
+            lineHeight = 32.sp
         )
 
         Text(
-            text = "OpenFlow è la controparte open-source a Wispr Flow: niente server terzi, niente tracciamento. Colleghi le tue chiavi API personali e detti con formattazione d'autore ovunque.",
-            fontSize = 13.5.sp,
+            text = "OpenFlow è un'alternativa open source a Wispr Flow. Colleghi le tue chiavi API, detti in qualsiasi app e il testo arriva ordinato, senza server di mezzo.",
+            fontSize = 14.sp,
             color = TextSecondary,
-            lineHeight = 20.sp
+            lineHeight = 21.sp
         )
 
         Spacer(modifier = Modifier.height(4.dp))
 
-        // 3 Pillars
         FeaturePillarItem(
             icon = Icons.Default.VpnKey,
-            title = "Architettura BYOK (Bring Your Own Key)",
-            description = "Zero abbonamenti da 15€/mese. Usi chip LPU gratuiti Groq, Google AI Studio o OpenAI al costo puro di pochi millesimi."
+            title = "Le tue chiavi",
+            description = "Nessun abbonamento. Colleghi Groq, Google AI Studio o OpenAI e paghi solo il consumo."
         )
 
         FeaturePillarItem(
             icon = Icons.Default.Shield,
-            title = "Zero Data Retention (Privacy Assoluta)",
-            description = "Nessun server intermediario memorizza il tuo audio. Le chiamate API partono crittografate dal tuo telefono direttamente ai provider ufficiali."
+            title = "Audio diretto al provider",
+            description = "Nessun server OpenFlow in mezzo. Le chiamate partono dal telefono verso il provider ufficiale."
         )
 
         FeaturePillarItem(
             icon = Icons.Default.AutoFixHigh,
-            title = "Formattazione Editoriale d'Autore",
-            description = "Spezzetta le frasi lunghe, rimuove automaticamente intercalari orali ('diciamo', 'praticamente') e va a capo con criterio logico."
+            title = "Testo sistemato",
+            description = "Toglie le esitazioni, corregge i refusi e divide in paragrafi. Oppure lascia la trascrizione grezza."
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(12.dp))
     }
 }
 
@@ -340,14 +333,14 @@ private fun OnboardingStepEngine(prefs: PreferencesManager) {
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Scegli il tuo Motore IA",
+            text = "Scegli il motore",
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             color = TextPrimary
         )
 
         Text(
-            text = "Seleziona il provider da utilizzare. Puoi cambiare o aggiungere altre chiavi in qualsiasi momento.",
+            text = "Puoi cambiare provider o chiave dalle impostazioni, quando vuoi.",
             fontSize = 13.5.sp,
             color = TextSecondary,
             lineHeight = 19.sp
@@ -355,9 +348,9 @@ private fun OnboardingStepEngine(prefs: PreferencesManager) {
 
         // Providers Cards
         val providers = listOf(
-            Triple(ApiProvider.GROQ, "Groq (Free LPU)", "Consigliato • ~200ms • 100% Gratuito (console.groq.com)"),
-            Triple(ApiProvider.GEMINI, "Google Gemini", "Flash Multimodale • 100% Gratuito (aistudio.google.com)"),
-            Triple(ApiProvider.OPENAI, "OpenAI Nativo", "Whisper-1 originale Wispr Flow (~0.003$ per vocale)")
+            Triple(ApiProvider.GROQ, "Groq", "Gratis. Risposta in circa 200 ms."),
+            Triple(ApiProvider.GEMINI, "Gemini", "Gratis con Google AI Studio."),
+            Triple(ApiProvider.OPENAI, "OpenAI", "A pagamento, circa 0,003 $ per dettatura.")
         )
 
         providers.forEach { (prov, name, desc) ->
@@ -386,15 +379,20 @@ private fun OnboardingStepEngine(prefs: PreferencesManager) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
-                            .size(10.dp)
+                            .size(8.dp)
                             .clip(CircleShape)
-                            .background(if (isSelected) StatusEmerald else TextMuted.copy(alpha = 0.4f))
+                            .background(if (isSelected) Accent else TextMuted.copy(alpha = 0.4f))
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(text = name, fontWeight = FontWeight.SemiBold, color = TextPrimary, fontSize = 14.sp)
+                        Text(
+                            text = name,
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                            color = if (isSelected) TextPrimary else TextSecondary,
+                            fontSize = 14.sp
+                        )
                         Spacer(modifier = Modifier.height(2.dp))
-                        Text(text = desc, color = TextSecondary, fontSize = 11.5.sp)
+                        Text(text = desc, color = TextSecondary, fontSize = 12.sp)
                     }
                 }
             }
@@ -408,7 +406,7 @@ private fun OnboardingStepEngine(prefs: PreferencesManager) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Chiave API per ${selectedProvider.displayName.substringBefore(" ")}",
+                    text = "Chiave API",
                     fontSize = 12.sp,
                     color = TextSecondary,
                     fontWeight = FontWeight.Medium
@@ -422,10 +420,10 @@ private fun OnboardingStepEngine(prefs: PreferencesManager) {
                 }
 
                 Text(
-                    text = "Ottieni Chiave Gratis ↗",
-                    color = StatusEmerald,
-                    fontSize = 11.5.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    text = "Ottieni la chiave",
+                    color = Accent,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
                     modifier = Modifier.clickable {
                         val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(portalUrl)).apply {
                             flags = Intent.FLAG_ACTIVITY_NEW_TASK
@@ -477,7 +475,7 @@ private fun OnboardingStepEngine(prefs: PreferencesManager) {
                                                 ApiProvider.GEMINI -> prefs.geminiKey = clip
                                                 ApiProvider.OPENAI -> prefs.openAiKey = clip
                                             }
-                                            Toast.makeText(context, "Chiave incollata!", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "Chiave incollata", Toast.LENGTH_SHORT).show()
                                         }
                                     }
                                     .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -497,11 +495,11 @@ private fun OnboardingStepEngine(prefs: PreferencesManager) {
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = HairlineBorderFocus,
                     unfocusedBorderColor = HairlineBorder,
-                    focusedContainerColor = CardElevated,
-                    unfocusedContainerColor = CardElevated,
+                    focusedContainerColor = FieldBg,
+                    unfocusedContainerColor = FieldBg,
                     cursorColor = TextPrimary
                 ),
-                shape = RoundedCornerShape(10.dp)
+                shape = RoundedCornerShape(8.dp)
             )
         }
 
@@ -532,14 +530,14 @@ private fun OnboardingStepPermissions(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Permessi di Sistema",
+            text = "Permessi",
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             color = TextPrimary
         )
 
         Text(
-            text = "Per funzionare in sovrimpressione sopra WhatsApp, Telegram e qualsiasi app di testo, OpenFlow richiede i seguenti permessi Android.",
+            text = "Servono per mostrare la bolla sopra le app e inserire il testo dove scrivi.",
             fontSize = 13.5.sp,
             color = TextSecondary,
             lineHeight = 19.sp
@@ -547,42 +545,42 @@ private fun OnboardingStepPermissions(
 
         // Permission Items
         PermissionStepCard(
-            title = "1. Servizio di Accessibilità OpenFlow",
-            description = "Indispensabile per rilevare il cursore di testo e incollare il parlato elaborato all'istante.",
+            title = "Accessibilità",
+            description = "Legge il campo di testo attivo e inserisce la trascrizione.",
             isGranted = hasAccessibility,
-            actionLabel = "Attiva in Impostazioni",
+            actionLabel = "Apri accessibilità",
             onClick = onAccessibilityClick
         )
 
         PermissionStepCard(
-            title = "2. Microfono ad Alta Fedeltà",
-            description = "Per registrare l'audio della tua voce con DSP hardware di cancellazione rumore ed eco.",
+            title = "Microfono",
+            description = "Registra la voce.",
             isGranted = hasMic,
-            actionLabel = "Concedi Microfono",
+            actionLabel = "Consenti microfono",
             onClick = onMicClick
         )
 
         PermissionStepCard(
-            title = "3. Sovrapposizione Overlay",
-            description = "Consente alla bolla acustica di galleggiare sopra qualsiasi applicazione.",
+            title = "Sovrapposizione",
+            description = "Mostra la bolla sopra le altre app.",
             isGranted = hasOverlay,
-            actionLabel = "Abilita Overlay",
+            actionLabel = "Consenti overlay",
             onClick = onOverlayClick
         )
 
         PermissionStepCard(
-            title = "4. Esenzione Batteria Standard (Doze)",
-            description = "Consenti l'esecuzione senza restrizioni per evitare che Android congeli l'app in standby prolungato.",
+            title = "Batteria",
+            description = "Evita che Android chiuda il servizio in standby.",
             isGranted = isBatteryOptIgnored,
-            actionLabel = "Consenti Esecuzione",
+            actionLabel = "Consenti",
             onClick = onBatteryOptClick
         )
 
         PermissionStepCard(
-            title = "⚡ Ottimizzazione ${brand.title.substringBefore(" (")}",
+            title = "Ottimizzazione ${brand.title.substringBefore(" (")}",
             description = brand.summary,
             isGranted = false,
-            actionLabel = "Configura ${brand.title.substringBefore(" (")}",
+            actionLabel = "Apri guida",
             onClick = onBrandSettingsClick
         )
 
@@ -603,23 +601,22 @@ private fun OnboardingStepVocabAndGestures(prefs: PreferencesManager) {
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Vocabolario & Gesti Rapidi",
+            text = "Vocabolario e gesti",
             fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = TextPrimary
         )
 
         Text(
-            text = "Personalizza il glossario per evitare errori di trascrizione sui nomi propri, slang o termini tecnici.",
-            fontSize = 13.5.sp,
+            text = "Aggiungi nomi e termini che il modello non deve sbagliare.",
+            fontSize = 14.sp,
             color = TextSecondary,
-            lineHeight = 19.sp
+            lineHeight = 20.sp
         )
 
-        // Custom Vocab Field
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Glossario Personalizzato (separato da virgole)",
+                text = "Glossario (separato da virgole)",
                 fontSize = 12.sp,
                 color = TextSecondary,
                 fontWeight = FontWeight.Medium
@@ -631,55 +628,53 @@ private fun OnboardingStepVocabAndGestures(prefs: PreferencesManager) {
                     vocabText = it
                     prefs.customVocabulary = it
                 },
-                placeholder = { Text("OpenFlow, Groq, Gemini, 5800X3D...") },
+                placeholder = { Text("OpenFlow, Groq, Gemini, Ryzen...") },
                 modifier = Modifier.fillMaxWidth(),
                 maxLines = 3,
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = HairlineBorderFocus,
                     unfocusedBorderColor = HairlineBorder,
-                    focusedContainerColor = CardElevated,
-                    unfocusedContainerColor = CardElevated,
+                    focusedContainerColor = FieldBg,
+                    unfocusedContainerColor = FieldBg,
                     cursorColor = TextPrimary
                 ),
-                shape = RoundedCornerShape(10.dp)
+                shape = RoundedCornerShape(8.dp)
             )
 
             Text(
-                text = "Viene iniettato automaticamente nel prompt di Whisper e dell'LLM.",
-                fontSize = 11.sp,
+                text = "Passato a Whisper e al modello.",
+                fontSize = 12.sp,
                 color = TextMuted
             )
         }
 
         HorizontalDivider(color = HairlineBorder, thickness = 1.dp)
 
-        // Gesture Cheat Sheet
         Text(
-            text = "GESTI DELLA BOLLA ACUSTICA",
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = TextMuted,
-            letterSpacing = 1.sp
+            text = "Gesti della bolla",
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium,
+            color = TextSecondary
         )
 
         GestureGuideCard(
-            title = "1 Tocco Singolo",
-            description = "Avvia la registrazione; tocca di nuovo per completare e inserire il testo."
+            title = "Un tocco",
+            description = "Avvia la registrazione; tocca di nuovo per finire e inserire il testo."
         )
 
         GestureGuideCard(
-            title = "2 Tocchi Rapidi (Doppio Tocco)",
-            description = "Cambia stile editoriale al volo: Wispr God-Tier, Prompt AI, Pro, o Elenchi."
+            title = "Doppio tocco",
+            description = "Cambia stile: Naturale, Whisper diretto, Professionale, Elenchi, Prompt."
         )
 
         GestureGuideCard(
-            title = "Trascina verso il Basso",
-            description = "Trascina la pillola verso il basso durante la registrazione per annullarla all'istante senza inviare nulla."
+            title = "Trascina in basso",
+            description = "Annulla la registrazione senza inviare nulla."
         )
 
         GestureGuideCard(
-            title = "Stealth Mode (Auto-dim)",
-            description = "Dopo 3.5s di inattività la bolla diventa trasparente per non intralciare lo schermo."
+            title = "Modalità discreta",
+            description = "Dopo 3,5 s di pausa la bolla abbassa l'opacità."
         )
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -691,26 +686,22 @@ private fun FeaturePillarItem(icon: ImageVector, title: String, description: Str
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(CardBg)
-            .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
-            .padding(14.dp),
+            .padding(vertical = 4.dp),
         verticalAlignment = Alignment.Top
     ) {
-        Box(
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = TextSecondary,
             modifier = Modifier
-                .size(36.dp)
-                .clip(RoundedCornerShape(9.dp))
-                .background(CardHighlight),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(imageVector = icon, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(18.dp))
-        }
+                .padding(top = 1.dp)
+                .size(18.dp)
+        )
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, fontWeight = FontWeight.SemiBold, color = TextPrimary, fontSize = 13.5.sp)
+            Text(text = title, fontWeight = FontWeight.Medium, color = TextPrimary, fontSize = 14.sp)
             Spacer(modifier = Modifier.height(2.dp))
-            Text(text = description, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.5.sp)
+            Text(text = description, color = TextSecondary, fontSize = 12.5.sp, lineHeight = 18.sp)
         }
     }
 }
@@ -729,7 +720,7 @@ private fun PermissionStepCard(
             .clip(RoundedCornerShape(12.dp))
             .background(CardBg)
             .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
-            .padding(14.dp),
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Row(
@@ -737,33 +728,27 @@ private fun PermissionStepCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(text = title, fontWeight = FontWeight.SemiBold, color = TextPrimary, fontSize = 14.sp)
+            Text(text = title, fontWeight = FontWeight.Medium, color = TextPrimary, fontSize = 14.sp)
             if (isGranted) {
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(StatusEmerald.copy(alpha = 0.12f))
-                        .padding(horizontal = 8.dp, vertical = 3.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(modifier = Modifier.size(5.dp).clip(CircleShape).background(StatusEmerald))
-                    Spacer(modifier = Modifier.width(5.dp))
-                    Text("Attivo", color = StatusEmerald, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Success))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Attivo", color = Success, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 }
             }
         }
 
-        Text(text = description, color = TextSecondary, fontSize = 12.sp, lineHeight = 17.sp)
+        Text(text = description, color = TextSecondary, fontSize = 12.5.sp, lineHeight = 18.sp)
 
         if (!isGranted) {
             Button(
                 onClick = onClick,
                 modifier = Modifier.fillMaxWidth().height(40.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = CardHighlight),
+                colors = ButtonDefaults.buttonColors(containerColor = CardElevated, contentColor = TextPrimary),
                 shape = RoundedCornerShape(8.dp),
                 border = androidx.compose.foundation.BorderStroke(1.dp, HairlineBorderFocus)
             ) {
-                Text(text = actionLabel, color = TextPrimary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = actionLabel, fontSize = 13.sp, fontWeight = FontWeight.Medium)
             }
         }
     }
@@ -774,24 +759,21 @@ private fun GestureGuideCard(title: String, description: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(CardElevated)
-            .border(1.dp, HairlineBorder, RoundedCornerShape(10.dp))
-            .padding(12.dp),
+            .padding(vertical = 2.dp),
         verticalAlignment = Alignment.Top
     ) {
         Box(
             modifier = Modifier
-                .padding(top = 4.dp)
-                .size(6.dp)
+                .padding(top = 6.dp)
+                .size(5.dp)
                 .clip(CircleShape)
-                .background(StatusEmerald)
+                .background(Accent)
         )
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, fontWeight = FontWeight.SemiBold, color = TextPrimary, fontSize = 13.sp)
-            Spacer(modifier = Modifier.height(1.dp))
-            Text(text = description, color = TextSecondary, fontSize = 11.5.sp, lineHeight = 16.sp)
+            Text(text = title, fontWeight = FontWeight.Medium, color = TextPrimary, fontSize = 14.sp)
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(text = description, color = TextSecondary, fontSize = 12.5.sp, lineHeight = 18.sp)
         }
     }
 }

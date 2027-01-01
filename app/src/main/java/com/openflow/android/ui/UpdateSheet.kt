@@ -159,8 +159,8 @@ fun UpdateSheet(
                     Box(
                         modifier = Modifier
                             .size(42.dp)
-                            .background(CardHighlight, RoundedCornerShape(12.dp))
-                            .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp)),
+                            .background(CardHighlight, RoundedCornerShape(8.dp))
+                            .border(1.dp, HairlineBorder, RoundedCornerShape(8.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -173,13 +173,13 @@ fun UpdateSheet(
                     Spacer(modifier = Modifier.width(14.dp))
                     Column {
                         Text(
-                            text = "Aggiornamenti GitHub",
+                            text = "Aggiornamenti",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = TextPrimary
                         )
                         Text(
-                            text = "Repository OpenFlow (Bocelli/OpenFlow)",
+                            text = "Bocelli/OpenFlow",
                             fontSize = 12.sp,
                             color = TextSecondary
                         )
@@ -212,7 +212,7 @@ fun UpdateSheet(
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "Verifica release su GitHub in corso...",
+                            text = "Controllo aggiornamenti...",
                             color = TextSecondary,
                             fontSize = 14.sp
                         )
@@ -223,27 +223,27 @@ fun UpdateSheet(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(CardBg, RoundedCornerShape(16.dp))
-                            .border(1.dp, HairlineBorder, RoundedCornerShape(16.dp))
+                            .background(CardBg, RoundedCornerShape(12.dp))
+                            .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
                             .padding(20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Box(
                             modifier = Modifier
                                 .size(50.dp)
-                                .background(StatusEmerald.copy(alpha = 0.15f), CircleShape),
+                                .background(Accent.copy(alpha = 0.15f), CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.CheckCircle,
                                 contentDescription = null,
-                                tint = StatusEmerald,
+                                tint = Accent,
                                 modifier = Modifier.size(28.dp)
                             )
                         }
                         Spacer(modifier = Modifier.height(14.dp))
                         Text(
-                            text = "OpenFlow è aggiornato!",
+                            text = "OpenFlow è aggiornato",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = TextPrimary
@@ -260,7 +260,7 @@ fun UpdateSheet(
                             onClick = { runCheck() },
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = TextPrimary),
                             border = ButtonDefaults.outlinedButtonBorder.copy(brush = androidx.compose.ui.graphics.SolidColor(HairlineBorderFocus)),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(8.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,
@@ -278,8 +278,8 @@ fun UpdateSheet(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(CardBg, RoundedCornerShape(16.dp))
-                            .border(1.dp, HairlineBorderFocus, RoundedCornerShape(16.dp))
+                            .background(CardBg, RoundedCornerShape(12.dp))
+                            .border(1.dp, HairlineBorderFocus, RoundedCornerShape(12.dp))
                             .padding(20.dp)
                     ) {
                         Row(
@@ -289,32 +289,25 @@ fun UpdateSheet(
                         ) {
                             Column {
                                 Text(
-                                    text = "Nuova Versione Disponibile",
+                                    text = "Nuova versione disponibile",
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = StatusEmerald
+                                    color = Accent
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = "v${info.versionName} (Build ${info.versionCode})",
+                                    text = "v${info.versionName} (build ${info.versionCode})",
                                     fontSize = 18.sp,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = TextPrimary
                                 )
                             }
-                            Surface(
-                                color = StatusEmerald.copy(alpha = 0.15f),
-                                shape = RoundedCornerShape(8.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, StatusEmerald.copy(alpha = 0.4f))
-                            ) {
-                                Text(
-                                    text = "UPDATE",
-                                    color = StatusEmerald,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
+                            Text(
+                                text = "Nuova versione",
+                                color = Accent,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium
+                            )
                         }
 
                         Spacer(modifier = Modifier.height(14.dp))
@@ -322,11 +315,10 @@ fun UpdateSheet(
                         Spacer(modifier = Modifier.height(12.dp))
 
                         Text(
-                            text = "COSA C'È DI NUOVO:",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = TextMuted,
-                            letterSpacing = 0.5.sp
+                            text = "Cosa cambia",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = TextSecondary
                         )
                         Spacer(modifier = Modifier.height(6.dp))
 
@@ -354,10 +346,10 @@ fun UpdateSheet(
                                 .fillMaxWidth()
                                 .height(50.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = StatusEmerald,
-                                contentColor = Color.Black
+                                containerColor = Accent,
+                                contentColor = OnAccent
                             ),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(8.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Download,
@@ -366,7 +358,7 @@ fun UpdateSheet(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Scarica e Installa Aggiornamento",
+                                text = "Scarica e installa",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp
                             )
@@ -378,13 +370,13 @@ fun UpdateSheet(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(CardBg, RoundedCornerShape(16.dp))
-                            .border(1.dp, HairlineBorder, RoundedCornerShape(16.dp))
+                            .background(CardBg, RoundedCornerShape(12.dp))
+                            .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
                             .padding(20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Download dell'aggiornamento in corso...",
+                            text = "Download in corso...",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = TextPrimary
@@ -414,7 +406,7 @@ fun UpdateSheet(
                                 .fillMaxWidth()
                                 .height(8.dp)
                                 .clip(RoundedCornerShape(4.dp)),
-                            color = StatusEmerald,
+                            color = Accent,
                             trackColor = CardHighlight
                         )
                     }
@@ -425,27 +417,27 @@ fun UpdateSheet(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(CardBg, RoundedCornerShape(16.dp))
-                            .border(1.dp, StatusEmerald.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
+                            .background(CardBg, RoundedCornerShape(12.dp))
+                            .border(1.dp, Accent.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
                             .padding(20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Box(
                             modifier = Modifier
                                 .size(50.dp)
-                                .background(StatusEmerald.copy(alpha = 0.15f), CircleShape),
+                                .background(Accent.copy(alpha = 0.15f), CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = null,
-                                tint = StatusEmerald,
+                                tint = Accent,
                                 modifier = Modifier.size(28.dp)
                             )
                         }
                         Spacer(modifier = Modifier.height(14.dp))
                         Text(
-                            text = "Download completato!",
+                            text = "Download completato",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
@@ -472,14 +464,14 @@ fun UpdateSheet(
                                 .fillMaxWidth()
                                 .height(50.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = StatusEmerald,
-                                contentColor = Color.Black
+                                containerColor = Accent,
+                                contentColor = OnAccent
                             ),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(8.dp)
                         ) {
                             Icon(imageVector = Icons.Default.InstallMobile, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Installa Ora", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                            Text("Installa ora", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                         }
                     }
                 }
@@ -488,8 +480,8 @@ fun UpdateSheet(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(CardBg, RoundedCornerShape(16.dp))
-                            .border(1.dp, Color(0xFFEF4444).copy(alpha = 0.4f), RoundedCornerShape(16.dp))
+                            .background(CardBg, RoundedCornerShape(12.dp))
+                            .border(1.dp, Color(0xFFEF4444).copy(alpha = 0.4f), RoundedCornerShape(12.dp))
                             .padding(20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
@@ -501,7 +493,7 @@ fun UpdateSheet(
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = "Errore durante l'aggiornamento",
+                            text = "Aggiornamento non riuscito",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = TextPrimary
@@ -518,7 +510,7 @@ fun UpdateSheet(
                             onClick = { runCheck() },
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = TextPrimary),
                             border = ButtonDefaults.outlinedButtonBorder.copy(brush = androidx.compose.ui.graphics.SolidColor(HairlineBorderFocus)),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(8.dp)
                         ) {
                             Icon(imageVector = Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))

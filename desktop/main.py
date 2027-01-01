@@ -116,7 +116,7 @@ class OpenFlowApp(QObject):
         if self.recorder.start_recording():
             self.island.set_listening()
         else:
-            self.island.set_error("Errore Microfono")
+            self.island.set_error("Errore microfono")
 
     @Slot()
     def _on_stop_recording(self):
@@ -161,17 +161,17 @@ class OpenFlowApp(QObject):
             success = TextInjector.paste_text(text, restore_clipboard=True)
             if success:
                 if "Solo Trascritto" in msg:
-                    self.island.set_error("⚠️ Solo Trascritto")
+                    self.island.set_error("Solo trascritto")
                 else:
-                    self.island.set_success("Incollato!")
+                    self.island.set_success("Incollato")
             else:
-                self.island.set_error("Errore Incolla")
+                self.island.set_error("Errore inserimento")
         else:
             # Incolla automatico disattivato: copia il testo negli appunti
             if TextInjector.copy_text(text):
-                self.island.set_success("Copiato!")
+                self.island.set_success("Copiato")
             else:
-                self.island.set_error("Errore Appunti")
+                self.island.set_error("Errore appunti")
 
     @Slot(str)
     def _on_transcription_error(self, err_msg: str):

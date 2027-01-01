@@ -94,13 +94,13 @@ fun LogDumpSheet(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Diagnostica & Dump Log",
+                        text = "Diagnostica",
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                     Text(
-                        text = "Report di sistema e logcat per identificare bug o crash",
+                        text = "Report di sistema e logcat",
                         fontSize = 12.sp,
                         color = TextSecondary
                     )
@@ -140,8 +140,8 @@ fun LogDumpSheet(
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(if (isServiceAlive) StatusEmerald.copy(alpha = 0.12f) else StatusAmber.copy(alpha = 0.12f))
-                        .border(1.dp, (if (isServiceAlive) StatusEmerald else StatusAmber).copy(alpha = 0.25f), RoundedCornerShape(8.dp))
+                        .background(CardBg)
+                        .border(1.dp, HairlineBorder, RoundedCornerShape(8.dp))
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -149,14 +149,14 @@ fun LogDumpSheet(
                         modifier = Modifier
                             .size(6.dp)
                             .clip(CircleShape)
-                            .background(if (isServiceAlive) StatusEmerald else StatusAmber)
+                            .background(if (isServiceAlive) Success else Accent)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (isServiceAlive) "Accessibilità OK" else "Servizio Inattivo",
+                        text = if (isServiceAlive) "Accessibilità attiva" else "Accessibilità spenta",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
-                        color = if (isServiceAlive) StatusEmerald else StatusAmber
+                        color = if (isServiceAlive) Success else Accent
                     )
                 }
 
@@ -164,8 +164,8 @@ fun LogDumpSheet(
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(if (isPowerOptIgnored) StatusEmerald.copy(alpha = 0.12f) else StatusAmber.copy(alpha = 0.12f))
-                        .border(1.dp, (if (isPowerOptIgnored) StatusEmerald else StatusAmber).copy(alpha = 0.25f), RoundedCornerShape(8.dp))
+                        .background(CardBg)
+                        .border(1.dp, HairlineBorder, RoundedCornerShape(8.dp))
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -173,14 +173,14 @@ fun LogDumpSheet(
                         modifier = Modifier
                             .size(6.dp)
                             .clip(CircleShape)
-                            .background(if (isPowerOptIgnored) StatusEmerald else StatusAmber)
+                            .background(if (isPowerOptIgnored) Success else Accent)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (isPowerOptIgnored) "Batteria No-Limiti" else "Batteria Ottimizzata",
+                        text = if (isPowerOptIgnored) "Batteria senza limiti" else "Batteria ottimizzata",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
-                        color = if (isPowerOptIgnored) StatusEmerald else StatusAmber
+                        color = if (isPowerOptIgnored) Success else Accent
                     )
                 }
             }
@@ -212,7 +212,7 @@ fun LogDumpSheet(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Condividi Log",
+                        text = "Condividi log",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = TextPrimary
@@ -240,7 +240,7 @@ fun LogDumpSheet(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Copia Testo",
+                        text = "Copia testo",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = TextSecondary
@@ -253,22 +253,22 @@ fun LogDumpSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .background(CardElevated)
-                    .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
+                    .border(1.dp, HairlineBorder, RoundedCornerShape(8.dp))
                     .padding(12.dp)
             ) {
                 if (isLoading) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             CircularProgressIndicator(
-                                color = StatusEmerald,
+                                color = Success,
                                 modifier = Modifier.size(28.dp),
                                 strokeWidth = 2.5.dp
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = "Acquisizione log e metriche in corso...",
+                                text = "Raccolta log in corso...",
                                 fontSize = 12.sp,
                                 color = TextSecondary
                             )

@@ -1,287 +1,307 @@
-"""OpenFlow PC - Material 3 Expressive Design Tokens & Stylesheet
-Implementa la palette e le geometrie ufficiali di Google Material Design 3 (M3 Expressive)
-con tonal elevation, pill buttons, container adattivi e accenti di stato dinamici.
+"""OpenFlow Desktop - token di design.
+
+Direzione: banco di registrazione. Grafite caldo, alluminio spento.
+Un solo accento (ambra di segnale). Rosso solo per registrazione ed errore.
+Verde spento solo per il successo.
 """
 
-from PySide6.QtGui import QColor, QFont
+import os
+import tempfile
 
-# Material 3 Dark Surface Containers
-MD3_SURFACE = QColor("#141218")
-MD3_SURFACE_CONTAINER_LOWEST = QColor("#0F0D13")
-MD3_SURFACE_CONTAINER_LOW = QColor("#1D1B20")
-MD3_SURFACE_CONTAINER = QColor("#211F26")
-MD3_SURFACE_CONTAINER_HIGH = QColor("#2B2930")
-MD3_SURFACE_CONTAINER_HIGHEST = QColor("#36343B")
+from PySide6.QtCore import Qt, QPointF
+from PySide6.QtGui import QColor, QImage, QPainter, QPen
 
-# Material 3 Tonal Accents
-MD3_PRIMARY = QColor("#86EFAC")           # Smeraldo M3 (Listening)
-MD3_PRIMARY_CONTAINER = QColor("#064E3B")
-MD3_ON_PRIMARY_CONTAINER = QColor("#D1FAE5")
+# Superfici
+BG = QColor("#121110")
+SURFACE = QColor("#1A1917")
+SURFACE_HIGH = QColor("#232220")
+FIELD = QColor("#151413")
+HAIRLINE = QColor("#2C2A27")
+HAIRLINE_STRONG = QColor("#3A3733")
 
-MD3_AMBER = QColor("#FDE68A")             # Ambra M3 (Processing)
-MD3_AMBER_CONTAINER = QColor("#78350F")
+# Testi
+TEXT = QColor("#F2EFE9")
+TEXT_SECONDARY = QColor("#A9A39B")
+TEXT_MUTED = QColor("#726D66")
 
-MD3_SECONDARY = QColor("#93C5FD")         # Blu Professionale
-MD3_SECONDARY_CONTAINER = QColor("#1E3A8A")
+# Accenti
+AMBER = QColor("#E8A45C")        # segnale: azione primaria, selezione, elaborazione
+AMBER_HOVER = QColor("#F0B573")
+AMBER_PRESSED = QColor("#D39450")
+AMBER_CONTAINER = QColor("#2A2118")
+ON_AMBER = QColor("#1E1408")
+RED = QColor("#E5695F")          # registrazione, errore
+GREEN = QColor("#7FB89A")        # successo
 
-MD3_VIOLET = QColor("#C4B5FD")            # Viola Tecnico
-MD3_VIOLET_CONTAINER = QColor("#4C1D95")
+# Nomi leggibili degli stili (niente maiuscole forzate)
+PRESET_NAMES = {
+    "casual": "Naturale",
+    "professional": "Formale",
+    "concise": "Sintesi",
+    "technical": "Tecnico",
+}
 
-MD3_ERROR = QColor("#FCA5A5")             # Errore M3
-MD3_ERROR_CONTAINER = QColor("#7F1D1D")
-
-MD3_OUTLINE = QColor("#49454F")
-MD3_OUTLINE_VARIANT = QColor("#36343B")
-
-MD3_ON_SURFACE = QColor("#E6E0E9")
-MD3_ON_SURFACE_VARIANT = QColor("#CAC4D0")
-
-# Mappe Colori Preset M3
+# Alias retro-compatibili per i moduli che importano i vecchi nomi
+MD3_SURFACE = BG
+MD3_SURFACE_CONTAINER_LOW = SURFACE
+MD3_SURFACE_CONTAINER_HIGH = SURFACE_HIGH
+MD3_PRIMARY = AMBER
+MD3_PRIMARY_CONTAINER = AMBER_CONTAINER
+MD3_ON_PRIMARY_CONTAINER = TEXT
+MD3_AMBER = AMBER
+MD3_AMBER_CONTAINER = AMBER_CONTAINER
+MD3_ERROR = RED
+MD3_OUTLINE = HAIRLINE_STRONG
+MD3_OUTLINE_VARIANT = HAIRLINE
+MD3_ON_SURFACE = TEXT
+MD3_ON_SURFACE_VARIANT = TEXT_SECONDARY
 PRESET_M3_PALETTE = {
-    "casual": {
-        "text": MD3_PRIMARY,
-        "container": MD3_PRIMARY_CONTAINER,
-        "border": QColor(134, 239, 172, 100),
-        "name": "CASUAL"
-    },
-    "professional": {
-        "text": MD3_SECONDARY,
-        "container": MD3_SECONDARY_CONTAINER,
-        "border": QColor(147, 197, 253, 100),
-        "name": "FORMALE"
-    },
-    "concise": {
-        "text": MD3_AMBER,
-        "container": MD3_AMBER_CONTAINER,
-        "border": QColor(253, 230, 138, 100),
-        "name": "SINTESI"
-    },
-    "technical": {
-        "text": MD3_VIOLET,
-        "container": MD3_VIOLET_CONTAINER,
-        "border": QColor(196, 181, 253, 100),
-        "name": "TECNICO"
-    }
+    key: {"text": TEXT_SECONDARY, "container": SURFACE_HIGH, "border": HAIRLINE_STRONG, "name": name}
+    for key, name in PRESET_NAMES.items()
 }
 
-# Material 3 Expressive Dialog Stylesheet
-MATERIAL3_STYLE = """
-QDialog {
-    background-color: #141218;
-    color: #E6E0E9;
-    font-family: 'Segoe UI Variable Display', 'Segoe UI', 'Roboto', sans-serif;
+
+def _check_icon_path() -> str:
+    """Genera una volta sola l'icona di spunta per le checkbox e ne restituisce il percorso."""
+    path = os.path.join(tempfile.gettempdir(), "openflow_ui_check.png")
+    if not os.path.exists(path):
+        img = QImage(16, 16, QImage.Format_ARGB32)
+        img.fill(Qt.transparent)
+        p = QPainter(img)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.setPen(QPen(ON_AMBER, 2.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        p.drawLine(QPointF(3.5, 8.5), QPointF(6.5, 11.5))
+        p.drawLine(QPointF(6.5, 11.5), QPointF(12.5, 4.5))
+        p.end()
+        img.save(path)
+    return path.replace("\\", "/")
+
+
+def build_stylesheet() -> str:
+    check_path = _check_icon_path()
+    return f"""
+QDialog {{
+    background-color: #121110;
+    color: #F2EFE9;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
     font-size: 13px;
-    border-radius: 28px;
-}
+}}
 
-QWidget {
-    color: #E6E0E9;
-    font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Roboto', sans-serif;
-}
+QWidget {{
+    color: #F2EFE9;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
+}}
 
-/* Material 3 Tabs (Pill Navigation) */
-QTabWidget::pane {
+QLabel {{ background: transparent; }}
+
+/* Tab sobrie */
+QTabWidget::pane {{
     border: none;
     background: transparent;
-    top: 4px;
-}
+    top: 12px;
+}}
 
-QTabBar {
+QTabBar {{
     background: transparent;
     qproperty-drawBase: 0;
-}
+}}
 
-QTabBar::tab {
-    background-color: #1D1B20;
-    color: #CAC4D0;
-    padding: 10px 20px;
-    margin-right: 6px;
-    border-radius: 20px;
-    font-weight: 600;
+QTabBar::tab {{
+    background-color: transparent;
+    color: #A9A39B;
+    padding: 7px 12px;
+    margin-right: 2px;
+    border-radius: 8px;
+    font-weight: 500;
     font-size: 12px;
-    border: 1px solid #36343B;
-}
+    border: 1px solid transparent;
+}}
 
-QTabBar::tab:selected {
-    background-color: #36343B;
-    color: #86EFAC;
-    border: 1px solid #86EFAC;
-}
+QTabBar::tab:selected {{
+    background-color: #232220;
+    color: #F2EFE9;
+    border: 1px solid #2C2A27;
+}}
 
-QTabBar::tab:hover:!selected {
-    background-color: #2B2930;
-    color: #E6E0E9;
-}
+QTabBar::tab:hover:!selected {{
+    color: #F2EFE9;
+}}
 
-/* Material 3 Surface Cards */
-QGroupBox {
-    background-color: #211F26;
-    border: 1px solid #36343B;
-    border-radius: 16px;
-    margin-top: 24px;
-    padding: 20px 16px 16px 16px;
-    font-weight: 700;
-    color: #86EFAC;
-    font-size: 11px;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-}
+/* Sezioni */
+QGroupBox {{
+    background-color: #1A1917;
+    border: 1px solid #2C2A27;
+    border-radius: 12px;
+    margin-top: 20px;
+    padding: 16px 16px 14px 16px;
+    font-weight: 500;
+    color: #A9A39B;
+    font-size: 12px;
+}}
 
-QGroupBox::title {
+QGroupBox::title {{
     subcontrol-origin: margin;
     subcontrol-position: top left;
-    left: 16px;
-    padding: 0 8px;
-    background-color: #211F26;
+    left: 12px;
+    padding: 0 4px;
+    background-color: #121110;
     border-radius: 4px;
-}
-
-/* Material 3 Outlined Input Fields */
-QLineEdit, QComboBox, QSpinBox, QTextEdit {
-    background-color: #1D1B20;
-    border: 1px solid #49454F;
-    border-radius: 12px;
-    padding: 9px 14px;
-    color: #E6E0E9;
-    font-size: 13px;
-    selection-background-color: #064E3B;
-    selection-color: #D1FAE5;
-}
-
-QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QTextEdit:focus {
-    border: 2px solid #86EFAC;
-    background-color: #211F26;
-}
-
-QComboBox::drop-down {
-    border: none;
-    padding-right: 12px;
-}
-
-QComboBox QAbstractItemView {
-    background-color: #2B2930;
-    border: 1px solid #49454F;
-    border-radius: 12px;
-    selection-background-color: #36343B;
-    selection-color: #86EFAC;
-    color: #E6E0E9;
-    padding: 6px;
-}
-
-/* Material 3 Buttons */
-QPushButton {
-    background-color: #2B2930;
-    border: 1px solid #49454F;
-    border-radius: 20px;
-    padding: 9px 20px;
-    color: #E6E0E9;
-    font-weight: 600;
-    font-size: 13px;
-}
-
-QPushButton:hover {
-    background-color: #36343B;
-    border-color: #CAC4D0;
-}
-
-QPushButton:pressed {
-    background-color: #211F26;
-}
-
-/* Material 3 Filled Primary Button */
-QPushButton#PrimaryButton {
-    background-color: #86EFAC;
-    color: #052E16;
-    border: none;
-    font-weight: 700;
-}
-
-QPushButton#PrimaryButton:hover {
-    background-color: #A7F3D0;
-}
-
-QPushButton#PrimaryButton:pressed {
-    background-color: #6EE7B7;
-}
-
-/* Material 3 Tonal Accent Button */
-QPushButton#TonalButton {
-    background-color: #064E3B;
-    color: #D1FAE5;
-    border: 1px solid #059669;
-}
-
-QPushButton#TonalButton:hover {
-    background-color: #047857;
-}
-
-/* Material 3 Switches / Checkboxes */
-QCheckBox {
-    spacing: 12px;
-    color: #E6E0E9;
-    font-size: 13px;
+    color: #A9A39B;
     font-weight: 500;
-}
+    font-size: 12px;
+}}
 
-QCheckBox::indicator {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    border: 2px solid #49454F;
-    background-color: #1D1B20;
-}
+/* Campi */
+QLineEdit, QComboBox, QSpinBox, QTextEdit {{
+    background-color: #151413;
+    border: 1px solid #2C2A27;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #F2EFE9;
+    font-size: 13px;
+    selection-background-color: #3A2C1C;
+    selection-color: #F2EFE9;
+}}
 
-QCheckBox::indicator:hover {
-    border-color: #86EFAC;
-}
+QLineEdit:hover, QComboBox:hover, QSpinBox:hover, QTextEdit:hover {{
+    border-color: #3A3733;
+}}
 
-QCheckBox::indicator:checked {
-    background-color: #86EFAC;
-    border-color: #86EFAC;
-    image: none;
-}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QTextEdit:focus {{
+    border: 1px solid #E8A45C;
+}}
 
-/* Material 3 Sliders */
-QSlider::groove:horizontal {
+QComboBox::drop-down {{
     border: none;
-    height: 6px;
-    background: #36343B;
-    border-radius: 3px;
-}
+    width: 26px;
+}}
 
-QSlider::sub-page:horizontal {
-    background: #86EFAC;
-    border-radius: 3px;
-}
+QComboBox QAbstractItemView {{
+    background-color: #232220;
+    border: 1px solid #2C2A27;
+    selection-background-color: #2E2B27;
+    selection-color: #F2EFE9;
+    color: #F2EFE9;
+    padding: 4px;
+    outline: none;
+}}
 
-QSlider::handle:horizontal {
-    background: #86EFAC;
-    border: 2px solid #064E3B;
-    width: 18px;
-    height: 18px;
-    margin: -6px 0;
-    border-radius: 9px;
-}
+/* Pulsanti */
+QPushButton {{
+    background-color: #232220;
+    border: 1px solid #2C2A27;
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: #F2EFE9;
+    font-weight: 500;
+    font-size: 13px;
+}}
 
-QSlider::handle:horizontal:hover {
-    background: #A7F3D0;
-    transform: scale(1.1);
-}
+QPushButton:hover {{
+    background-color: #2C2A27;
+    border-color: #3A3733;
+}}
 
-/* ScrollBar */
-QScrollBar:vertical {
+QPushButton:pressed {{
+    background-color: #1A1917;
+}}
+
+QPushButton:disabled {{
+    color: #726D66;
+    background-color: #1A1917;
+}}
+
+QPushButton#PrimaryButton {{
+    background-color: #E8A45C;
+    color: #1E1408;
+    border: 1px solid #E8A45C;
+    font-weight: 600;
+}}
+
+QPushButton#PrimaryButton:hover {{
+    background-color: #F0B573;
+    border-color: #F0B573;
+}}
+
+QPushButton#PrimaryButton:pressed {{
+    background-color: #D39450;
+    border-color: #D39450;
+}}
+
+QPushButton#TonalButton {{
+    background-color: #232220;
+    color: #F2EFE9;
+    border: 1px solid #2C2A27;
+}}
+
+/* Checkbox */
+QCheckBox {{
+    spacing: 10px;
+    color: #F2EFE9;
+    font-size: 13px;
+}}
+
+QCheckBox::indicator {{
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid #3A3733;
+    background-color: #151413;
+}}
+
+QCheckBox::indicator:hover {{
+    border-color: #726D66;
+}}
+
+QCheckBox::indicator:checked {{
+    background-color: #E8A45C;
+    border-color: #E8A45C;
+    image: url({check_path});
+}}
+
+/* Slider */
+QSlider::groove:horizontal {{
+    border: none;
+    height: 4px;
+    background: #2C2A27;
+    border-radius: 2px;
+}}
+
+QSlider::sub-page:horizontal {{
+    background: #E8A45C;
+    border-radius: 2px;
+}}
+
+QSlider::handle:horizontal {{
+    background: #F2EFE9;
+    border: none;
+    width: 14px;
+    height: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+}}
+
+QSlider::handle:horizontal:hover {{
+    background: #FFFFFF;
+}}
+
+/* Barra di scorrimento */
+QScrollBar:vertical {{
     background: transparent;
     width: 6px;
     margin: 4px;
-}
+}}
 
-QScrollBar::handle:vertical {
-    background: #49454F;
+QScrollBar::handle:vertical {{
+    background: #3A3733;
     min-height: 24px;
     border-radius: 3px;
-}
+}}
 
-QScrollBar::handle:vertical:hover {
-    background: #79747E;
-}
+QScrollBar::handle:vertical:hover {{
+    background: #726D66;
+}}
 """
+
+
+MATERIAL3_STYLE = build_stylesheet()

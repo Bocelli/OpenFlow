@@ -611,15 +611,7 @@ class FloatingBubbleOverlay(
         private var isCancelCandidate = false
         private var flashedPreset: PromptPreset? = null
 
-                private fun getPresetColor(preset: PromptPreset): Int {
-            return when (preset) {
-                PromptPreset.NATURAL -> Color.parseColor("#10B981")     // Emerald Neon (Wispr / Naturale)
-                PromptPreset.RAW_WHISPER -> Color.parseColor("#38BDF8") // Sky Blue Neon (Whisper Diretto)
-                PromptPreset.PROFESSIONAL -> Color.parseColor("#A855F7")// Royal Violet (Professionale / Email)
-                PromptPreset.AI_PROMPT -> Color.parseColor("#6366F1")   // Electric Indigo (Prompt IA)
-                PromptPreset.BULLETS -> Color.parseColor("#F59E0B")     // Radiant Amber (Liste / Task)
-            }
-        }
+        private fun getPresetColor(preset: PromptPreset): Int = Color.parseColor("#E8A45C")
 
         private val clearPresetRunnable = Runnable {
             flashedPreset = null
@@ -651,18 +643,14 @@ class FloatingBubbleOverlay(
         }
 
         private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.BLACK
+            color = Color.parseColor("#1A1917")
             style = Paint.Style.FILL
         }
 
         private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            strokeWidth = dpToPx(1.4f).toFloat()
-        }
-
-        private val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE
-            strokeWidth = dpToPx(2.5f).toFloat()
+            strokeWidth = dpToPx(1f).toFloat()
+            color = Color.parseColor("#2C2A27")
         }
 
         private val wavePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -675,28 +663,29 @@ class FloatingBubbleOverlay(
         }
 
         private val timerTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#E4E4E7")
-            textSize = dpToPx(12f).toFloat()
-            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
+            color = Color.parseColor("#A9A39B")
+            textSize = dpToPx(11.5f).toFloat()
+            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
             textAlign = Paint.Align.LEFT
         }
 
         private val statusTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = dpToPx(12f).toFloat()
-            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             textAlign = Paint.Align.LEFT
         }
 
-        private val iconPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = dpToPx(13f).toFloat()
-            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            textAlign = Paint.Align.CENTER
+        private val glyphPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = dpToPx(1.8f).toFloat()
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
         }
 
         private val spinnerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#38BDF8")
+            color = Color.parseColor("#E8A45C")
             style = Paint.Style.STROKE
-            strokeWidth = dpToPx(2.2f).toFloat()
+            strokeWidth = dpToPx(2f).toFloat()
             strokeCap = Paint.Cap.ROUND
         }
 
@@ -738,96 +727,68 @@ class FloatingBubbleOverlay(
             invalidate()
         }
 
+        private fun drawCheck(canvas: Canvas, x: Float, y: Float, color: Int, size: Float) {
+            glyphPaint.color = color
+            val h = size / 2f
+            canvas.drawLine(x - h, y, x - h * 0.25f, y + h * 0.75f, glyphPaint)
+            canvas.drawLine(x - h * 0.25f, y + h * 0.75f, x + h, y - h * 0.7f, glyphPaint)
+        }
+
+        private fun drawCross(canvas: Canvas, x: Float, y: Float, color: Int, size: Float) {
+            glyphPaint.color = color
+            val h = size / 2f
+            canvas.drawLine(x - h, y - h, x + h, y + h, glyphPaint)
+            canvas.drawLine(x + h, y - h, x - h, y + h, glyphPaint)
+        }
+
         override fun onDraw(canvas: Canvas) {
             super.onDraw(canvas)
             val w = width.toFloat()
             val h = height.toFloat()
             if (w <= 0f || h <= 0f) return
 
-            val strokeW = dpToPx(1.4f).toFloat()
-            val inset = strokeW / 2f + dpToPx(2f).toFloat()
+            val inset = dpToPx(1f).toFloat()
             val rect = RectF(inset, inset, w - inset, h - inset)
             val radius = rect.height() / 2f
             val cx = w / 2f
             val cy = h / 2f
 
             val now = SystemClock.uptimeMillis()
-            val pulse = (sin((now % 1200) / 1200.0 * 2.0 * Math.PI) * 0.5 + 0.5).toFloat()
+            val pulse = ((now % 1200) / 1200.0 * 2.0 * Math.PI).let { (kotlin.math.sin(it) * 0.5 + 0.5).toFloat() }
 
-            // 1. Alone luminoso attorno al notch durante la registrazione o in idle
-            if (state == BubbleState.RECORDING) {
-                val haloInset = inset - dpToPx(1.5f + 2f * pulse)
-                val haloRect = RectF(haloInset, haloInset, w - haloInset, h - haloInset)
-                val haloRadius = haloRect.height() / 2f
-                if (isCancelCandidate) {
-                    haloPaint.color = Color.argb((50 + 60 * pulse).toInt(), 239, 68, 68)
-                } else {
-                    haloPaint.color = Color.argb((35 + 40 * pulse).toInt(), 56, 189, 248) // Sky blue
-                }
-                canvas.drawRoundRect(haloRect, haloRadius, haloRadius, haloPaint)
-            } else if (state == BubbleState.IDLE) {
-                // Sottile aura al neon con colore distintivo del modo di parlare attivo
-                val idleHaloInset = inset - dpToPx(1.6f)
-                val idleHaloRect = RectF(idleHaloInset, idleHaloInset, w - idleHaloInset, h - idleHaloInset)
-                val idleHaloRadius = idleHaloRect.height() / 2f
-                val activePreset = flashedPreset ?: prefs.activePreset
-                val activeColor = getPresetColor(activePreset)
-                haloPaint.color = Color.argb(55, Color.red(activeColor), Color.green(activeColor), Color.blue(activeColor))
-                canvas.drawRoundRect(idleHaloRect, idleHaloRadius, idleHaloRadius, haloPaint)
-            }
+            val colText = Color.parseColor("#F2EFE9")
+            val colSecondary = Color.parseColor("#A9A39B")
+            val colAmber = Color.parseColor("#E8A45C")
+            val colRed = Color.parseColor("#E5695F")
+            val colGreen = Color.parseColor("#7FB89A")
 
-            // 2. Sfondo Pillola Nero Assoluto OLED
-            bgPaint.color = Color.BLACK
+            // 1. Superficie grafite e bordo sottile, uguale in ogni stato
             canvas.drawRoundRect(rect, radius, radius, bgPaint)
-
-            // 3. Bordo rifinito
-            when (state) {
-                BubbleState.RECORDING -> {
-                    borderPaint.strokeWidth = dpToPx(1.6f).toFloat()
-                    borderPaint.color = if (isCancelCandidate) Color.parseColor("#EF4444") else Color.parseColor("#38BDF8")
-                }
-                BubbleState.PROCESSING -> {
-                    borderPaint.strokeWidth = dpToPx(1.6f).toFloat()
-                    borderPaint.color = if (isCancelCandidate) Color.parseColor("#EF4444") else Color.parseColor("#818CF8")
-                }
-                BubbleState.SUCCESS -> {
-                    borderPaint.strokeWidth = dpToPx(1.6f).toFloat()
-                    borderPaint.color = Color.parseColor("#10B981")
-                }
-                BubbleState.ERROR -> {
-                    borderPaint.strokeWidth = dpToPx(1.6f).toFloat()
-                    borderPaint.color = Color.parseColor("#EF4444")
-                }
-                BubbleState.IDLE -> {
-                    borderPaint.strokeWidth = dpToPx(1.8f).toFloat()
-                    val activePreset = flashedPreset ?: prefs.activePreset
-                    borderPaint.color = getPresetColor(activePreset)
-                }
-            }
+            borderPaint.color = if (state == BubbleState.RECORDING && !isCancelCandidate)
+                Color.parseColor("#3A3733") else Color.parseColor("#2C2A27")
             canvas.drawRoundRect(rect, radius, radius, borderPaint)
 
-            // 4. Contenuti dinamici
+            // 2. Contenuto per stato
             when (state) {
                 BubbleState.IDLE -> {
                     val p = flashedPreset
                     if (p != null) {
                         val label = when (p) {
-                            PromptPreset.NATURAL -> "WISPR"
+                            PromptPreset.NATURAL -> "NAT"
                             PromptPreset.RAW_WHISPER -> "RAW"
                             PromptPreset.AI_PROMPT -> "PROMPT"
                             PromptPreset.PROFESSIONAL -> "PRO"
                             PromptPreset.BULLETS -> "LIST"
                         }
-                        val accentColor = getPresetColor(p)
                         statusTextPaint.textAlign = Paint.Align.CENTER
-                        statusTextPaint.color = accentColor
-                        statusTextPaint.textSize = dpToPx(10f).toFloat()
-                        canvas.drawText(label, cx, cy + dpToPx(3.5f), statusTextPaint)
+                        statusTextPaint.color = colAmber
+                        statusTextPaint.textSize = dpToPx(9f).toFloat()
+                        canvas.drawText(label, cx, cy + dpToPx(3f), statusTextPaint)
                     } else {
-                        // Micro-punto rifinito che indica lo stile attivo
+                        // Spia ambra sotto il foro fotocamera
                         val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                             style = Paint.Style.FILL
-                            color = getPresetColor(prefs.activePreset)
+                            color = colAmber
                         }
                         canvas.drawCircle(cx, cy + dpToPx(9.5f), dpToPx(1.6f).toFloat(), dotPaint)
                     }
@@ -835,27 +796,20 @@ class FloatingBubbleOverlay(
 
                 BubbleState.RECORDING -> {
                     if (isCancelCandidate) {
-                        // Ala Sinistra: Icona annullamento
-                        iconPaint.color = Color.parseColor("#EF4444")
-                        iconPaint.textSize = dpToPx(13f).toFloat()
-                        canvas.drawText("✕", cx - dpToPx(44f), cy + dpToPx(4.5f), iconPaint)
-
-                        // Centro [cx - 18dp, cx + 18dp]: fotocamera libera e intatta
-
-                        // Ala Destra: Etichetta annulla
+                        drawCross(canvas, cx - dpToPx(44f), cy, colRed, dpToPx(7f).toFloat())
                         statusTextPaint.textAlign = Paint.Align.LEFT
-                        statusTextPaint.color = Color.parseColor("#EF4444")
+                        statusTextPaint.color = colRed
                         statusTextPaint.textSize = dpToPx(12f).toFloat()
                         canvas.drawText("Annulla", cx + dpToPx(24f), cy + dpToPx(4.2f), statusTextPaint)
                     } else {
-                        // Ala Sinistra: Equalizzatore vocale a 5 barre
+                        // Misuratore a 5 tacche
                         val waveStartX = cx - dpToPx(68f)
                         val waveEndX = cx - dpToPx(24f)
                         val availableW = waveEndX - waveStartX
                         val numBars = 5
                         val barWidth = dpToPx(2.8f).toFloat()
                         val step = (availableW - barWidth) / (numBars - 1).coerceAtLeast(1).toFloat()
-                        val maxBarHeight = h * 0.48f
+                        val maxBarHeight = h * 0.56f
 
                         for (i in 0 until numBars) {
                             val bx = waveStartX + i * step + barWidth / 2f
@@ -869,87 +823,69 @@ class FloatingBubbleOverlay(
                                 bx + barWidth / 2f,
                                 cy + barH / 2f
                             )
-                            wavePaint.color = if (i == 2) Color.parseColor("#38BDF8") else Color.parseColor("#E4E4E7")
+                            wavePaint.color = if (i == 2) colAmber else colText
                             canvas.drawRoundRect(barRect, 3f, 3f, wavePaint)
                         }
 
-                        // Centro [cx - 18dp, cx + 18dp]: Safe Zone del Punch Hole fotocamera (nero assoluto)
+                        // Al centro: zona libera del foro fotocamera
 
-                        // Ala Destra: Dot REC pulsante + Timer digitale
+                        // Spia di registrazione e tempo
                         val recDotX = cx + dpToPx(25f)
                         val recDotR = dpToPx(3.2f).toFloat()
-                        recDotPaint.color = Color.argb((150 + 105 * pulse).toInt(), 239, 68, 68)
+                        recDotPaint.color = Color.argb((170 + 85 * pulse).toInt(), 229, 105, 95)
                         canvas.drawCircle(recDotX, cy, recDotR, recDotPaint)
 
                         val elapsedSec = ((now - recordingStartTime) / 1000L).coerceAtLeast(0L)
                         val mm = elapsedSec / 60
                         val ss = elapsedSec % 60
                         val timeStr = String.format(Locale.US, "%02d:%02d", mm, ss)
-                        canvas.drawText(timeStr, recDotX + dpToPx(7f), cy + dpToPx(4.2f), timerTextPaint)
+                        canvas.drawText(timeStr, recDotX + dpToPx(8f), cy + dpToPx(4f), timerTextPaint)
                     }
                 }
 
                 BubbleState.PROCESSING -> {
                     if (isCancelCandidate) {
-                        // Ala Sinistra: Icona annullamento
-                        iconPaint.color = Color.parseColor("#EF4444")
-                        iconPaint.textSize = dpToPx(13f).toFloat()
-                        canvas.drawText("✕", cx - dpToPx(44f), cy + dpToPx(4.5f), iconPaint)
-
-                        // Ala Destra: Etichetta annulla
+                        drawCross(canvas, cx - dpToPx(44f), cy, colRed, dpToPx(7f).toFloat())
                         statusTextPaint.textAlign = Paint.Align.LEFT
-                        statusTextPaint.color = Color.parseColor("#EF4444")
+                        statusTextPaint.color = colRed
                         statusTextPaint.textSize = dpToPx(12f).toFloat()
                         canvas.drawText("Annulla", cx + dpToPx(24f), cy + dpToPx(4.2f), statusTextPaint)
                     } else {
-                        // Ala Sinistra: Spinner ciano neon rotante ad arco
-                        val spinnerR = dpToPx(7.5f).toFloat()
                         val spinnerX = cx - dpToPx(44f)
+                        val spinnerR = dpToPx(7f).toFloat()
                         val sweepRect = RectF(spinnerX - spinnerR, cy - spinnerR, spinnerX + spinnerR, cy + spinnerR)
                         canvas.save()
                         canvas.rotate(spinnerAngle, spinnerX, cy)
-                        spinnerPaint.color = Color.parseColor("#38BDF8")
-                        spinnerPaint.strokeWidth = dpToPx(2.2f).toFloat()
-                        canvas.drawArc(sweepRect, 0f, 270f, false, spinnerPaint)
+                        canvas.drawArc(sweepRect, 0f, 130f, false, spinnerPaint)
                         canvas.restore()
 
-                        // Centro [cx - 18dp, cx + 18dp]: Safe Zone del Punch Hole fotocamera (completamente sgombra)
-
-                        // Ala Destra: Testo "Trascrizione..." allineato rigorosamente a sinistra da cx + 24dp
                         statusTextPaint.textAlign = Paint.Align.LEFT
-                        statusTextPaint.textSize = dpToPx(12f).toFloat()
-                        statusTextPaint.color = Color.parseColor("#E4E4E7")
-                        canvas.drawText("Trascrizione...", cx + dpToPx(24f), cy + dpToPx(4.2f), statusTextPaint)
+                        statusTextPaint.textSize = dpToPx(12.5f).toFloat()
+                        statusTextPaint.color = colText
+                        canvas.drawText("Riformulo", cx + dpToPx(24f), cy + dpToPx(4.2f), statusTextPaint)
                     }
                 }
 
                 BubbleState.SUCCESS -> {
-                    // Ala Sinistra: Icona check verde smeraldo
-                    iconPaint.color = Color.parseColor("#10B981")
-                    iconPaint.textSize = dpToPx(14f).toFloat()
-                    canvas.drawText("✓", cx - dpToPx(38f), cy + dpToPx(4.5f), iconPaint)
-
-                    // Centro: Safe Zone del Punch Hole
-
-                    // Ala Destra: Testo di completamento
+                    drawCheck(canvas, cx - dpToPx(38f), cy, colGreen, dpToPx(11f).toFloat())
                     statusTextPaint.textAlign = Paint.Align.LEFT
-                    statusTextPaint.textSize = dpToPx(12f).toFloat()
-                    statusTextPaint.color = Color.parseColor("#10B981")
-                    canvas.drawText("Inserito ✓", cx + dpToPx(22f), cy + dpToPx(4.2f), statusTextPaint)
+                    statusTextPaint.textSize = dpToPx(12.5f).toFloat()
+                    statusTextPaint.color = colText
+                    canvas.drawText("Inserito", cx + dpToPx(22f), cy + dpToPx(4.2f), statusTextPaint)
                 }
 
                 BubbleState.ERROR -> {
-                    // Ala Sinistra: Icona errore rosso corallo
-                    iconPaint.color = Color.parseColor("#EF4444")
-                    iconPaint.textSize = dpToPx(14f).toFloat()
-                    canvas.drawText("!", cx - dpToPx(36f), cy + dpToPx(4.5f), iconPaint)
+                    glyphPaint.color = colRed
+                    canvas.drawLine(cx - dpToPx(36f), cy - dpToPx(6f), cx - dpToPx(36f), cy + dpToPx(1f), glyphPaint)
+                    val errDot = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        style = Paint.Style.FILL
+                        color = colRed
+                    }
+                    canvas.drawCircle(cx - dpToPx(36f), cy + dpToPx(4.6f), dpToPx(1.1f).toFloat(), errDot)
 
-                    // Centro: Safe Zone del Punch Hole
-
-                    // Ala Destra: Testo di errore
                     statusTextPaint.textAlign = Paint.Align.LEFT
-                    statusTextPaint.textSize = dpToPx(12f).toFloat()
-                    statusTextPaint.color = Color.parseColor("#EF4444")
+                    statusTextPaint.textSize = dpToPx(12.5f).toFloat()
+                    statusTextPaint.color = colText
                     canvas.drawText("Errore", cx + dpToPx(22f), cy + dpToPx(4.2f), statusTextPaint)
                 }
             }

@@ -1,40 +1,34 @@
-"""OpenFlow PC - Material 3 System Tray Icon
-Icona nella barra delle applicazioni di Windows con menu rapido, cambio preset al volo e accesso impostazioni.
-"""
+"""OpenFlow Desktop - icona nella barra di sistema."""
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor, QAction, QActionGroup
+from PySide6.QtCore import Qt, QRectF, QPointF
+from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor, QAction, QActionGroup, QPen, QBrush
 from PySide6.QtWidgets import QSystemTrayIcon, QMenu
 
-from .theme import MD3_PRIMARY, MD3_SURFACE_CONTAINER_LOW, MD3_OUTLINE_VARIANT
+from .theme import SURFACE, HAIRLINE_STRONG, TEXT, AMBER, PRESET_NAMES
 
 
-def create_tray_icon_pixmap(color: QColor = MD3_PRIMARY) -> QPixmap:
-    """Genera una pixmap vettoriale nitida 32x32 per l'icona della barra di sistema."""
+def create_tray_icon_pixmap(color: QColor = TEXT) -> QPixmap:
+    """Icona 32x32: cerchio grafite con misuratore a 5 tacche, tacca centrale ambra."""
     pixmap = QPixmap(32, 32)
     pixmap.fill(Qt.transparent)
 
     painter = QPainter(pixmap)
     painter.setRenderHint(QPainter.Antialiasing)
 
-    # Cerchio di sfondo scuro Material 3
-    painter.setBrush(QColor("#1D1B20"))
-    painter.setPen(QColor("#36343B"))
-    painter.drawEllipse(2, 2, 28, 28)
+    painter.setBrush(QBrush(SURFACE))
+    painter.setPen(QPen(HAIRLINE_STRONG, 1.0))
+    painter.drawEllipse(QRectF(2.0, 2.0, 28.0, 28.0))
 
-    # Disegno microfono stilizzato
-    painter.setBrush(color)
+    bar_w = 2.4
+    gap = 2.2
+    heights = [5.0, 9.0, 14.0, 9.0, 5.0]
+    total = len(heights) * bar_w + (len(heights) - 1) * gap
+    start_x = 16.0 - total / 2.0
     painter.setPen(Qt.NoPen)
-    # Capsula superiore
-    painter.drawRoundedRect(12, 7, 8, 12, 4, 4)
-
-    # Supporto ad arco
-    painter.setBrush(Qt.NoBrush)
-    painter.setPen(color)
-    painter.drawArc(9, 11, 14, 10, 0, -180 * 16)
-    # Asta e base
-    painter.drawLine(16, 21, 16, 25)
-    painter.drawLine(12, 25, 20, 25)
+    for i, h in enumerate(heights):
+        bx = start_x + i * (bar_w + gap)
+        painter.setBrush(QBrush(AMBER if i == 2 else color))
+        painter.drawRoundedRect(QRectF(bx, 16.0 - h / 2.0, bar_w, h), 1.2, 1.2)
 
     painter.end()
     return pixmap
@@ -51,7 +45,7 @@ class OpenFlowTrayIcon(QSystemTrayIcon):
         self.on_preset_changed = on_preset_changed
 
         self.setIcon(QIcon(create_tray_icon_pixmap()))
-        self.setToolTip("OpenFlow Desktop • Dettatura IA (F8)")
+        self.setToolTip("OpenFlow - dettatura vocale")
 
         self._build_menu()
         self.activated.connect(self._on_activated)
@@ -60,58 +54,54 @@ class OpenFlowTrayIcon(QSystemTrayIcon):
         menu = QMenu()
         menu.setStyleSheet("""
             QMenu {
-                background-color: #1D1B20;
-                border: 1px solid #36343B;
-                color: #E6E0E9;
-                padding: 8px;
-                border-radius: 12px;
-                font-family: 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+                background-color: #1A1917;
+                border: 1px solid #2C2A27;
+                color: #F2EFE9;
+                padding: 6px;
+                border-radius: 8px;
+                font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
                 font-size: 13px;
             }
             QMenu::item {
-                padding: 8px 24px;
-                border-radius: 8px;
+                padding: 7px 20px;
+                border-radius: 6px;
             }
             QMenu::item:selected {
-                background-color: #36343B;
-                color: #86EFAC;
+                background-color: #232220;
+                color: #F2EFE9;
+            }
+            QMenu::item:disabled {
+                color: #726D66;
             }
             QMenu::separator {
                 height: 1px;
-                background-color: #36343B;
+                background-color: #2C2A27;
                 margin: 6px 4px;
             }
         """)
 
-        header_action = QAction("OpenFlow Desktop • Material 3", menu)
+        header_action = QAction("OpenFlow", menu)
         header_action.setEnabled(False)
         menu.addAction(header_action)
         menu.addSeparator()
 
-        act_toggle = QAction("Mostra / Nascondi Pillola", menu)
+        act_toggle = QAction("Mostra o nascondi pillola", menu)
         act_toggle.triggered.connect(self.on_toggle_island)
         menu.addAction(act_toggle)
 
         if self.on_toggle_minimize:
-            act_minimize = QAction("Riduci a Icona / Espandi Pillola", menu)
+            act_minimize = QAction("Riduci a icona o espandi", menu)
             act_minimize.triggered.connect(self.on_toggle_minimize)
             menu.addAction(act_minimize)
 
         menu.addSeparator()
 
-        preset_menu = menu.addMenu("Stile & Preset Attivo")
+        preset_menu = menu.addMenu("Stile")
         preset_group = QActionGroup(self)
         preset_group.setExclusive(True)
 
-        presets = [
-            ("casual", "Casual (Naturale)"),
-            ("professional", "Professional (Formale)"),
-            ("concise", "Concise (Sintetico)"),
-            ("technical", "Technical (Code & Tech)")
-        ]
         active_preset = self.config.get("active_preset", "casual")
-
-        for key, label in presets:
+        for key, label in PRESET_NAMES.items():
             act = QAction(label, preset_menu, checkable=True)
             if key == active_preset:
                 act.setChecked(True)
@@ -137,7 +127,8 @@ class OpenFlowTrayIcon(QSystemTrayIcon):
         self.config.set("active_preset", preset_key)
         if self.on_preset_changed:
             self.on_preset_changed(preset_key)
-        self.showMessage("OpenFlow", f"Stile impostato su: {preset_key.upper()}", QSystemTrayIcon.Information, 1200)
+        label = PRESET_NAMES.get(preset_key, preset_key)
+        self.showMessage("OpenFlow", f"Stile: {label}", QSystemTrayIcon.Information, 1200)
 
     def _on_activated(self, reason):
         if reason == QSystemTrayIcon.DoubleClick:

@@ -1,6 +1,6 @@
-"""OpenFlow PC - Material 3 Settings Dialog
-Interfaccia di configurazione ridisegnata secondo Google Material Design 3 (M3 Expressive):
-card tonali, test convalidato dei modelli IA in tempo reale e pulsante di ripristino posizione pillola.
+"""OpenFlow Desktop - finestra delle impostazioni.
+
+Sezioni: Motore, Pillola, Audio, Tasti, Stili.
 """
 
 import winreg
@@ -13,10 +13,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..audio_recorder import AudioRecorder
-from .theme import (
-    MATERIAL3_STYLE, MD3_PRIMARY, MD3_AMBER, MD3_ERROR,
-    MD3_ON_SURFACE, MD3_ON_SURFACE_VARIANT
-)
+from .theme import build_stylesheet, TEXT_SECONDARY, TEXT_MUTED
 
 
 class SettingsDialog(QDialog):
@@ -26,9 +23,9 @@ class SettingsDialog(QDialog):
         self.ai_client = ai_client
         self.island = floating_island
 
-        self.setWindowTitle("OpenFlow • Impostazioni Material 3")
-        self.resize(580, 560)
-        self.setStyleSheet(MATERIAL3_STYLE)
+        self.setWindowTitle("OpenFlow - Impostazioni")
+        self.resize(600, 660)
+        self.setStyleSheet(build_stylesheet())
 
         self.test_recorder = None
 
@@ -36,21 +33,21 @@ class SettingsDialog(QDialog):
 
     def _init_ui(self):
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(24, 24, 24, 24)
-        main_layout.setSpacing(18)
+        main_layout.setContentsMargins(24, 20, 24, 20)
+        main_layout.setSpacing(12)
 
         # Header Material 3
         header_layout = QHBoxLayout()
         header_text_layout = QVBoxLayout()
-        header_text_layout.setSpacing(2)
+        header_text_layout.setSpacing(4)
 
-        title_label = QLabel("OpenFlow Desktop")
-        font_title = QFont("Segoe UI Variable Display", 18, QFont.Bold)
+        title_label = QLabel("OpenFlow")
+        font_title = QFont("Segoe UI Variable Display", 20, QFont.DemiBold)
         title_label.setFont(font_title)
-        title_label.setStyleSheet("color: #E6E0E9;")
+        title_label.setStyleSheet("color: #F2EFE9;")
 
-        sub_label = QLabel("Dettatura vocale IA avanzata • Material 3 Expressive")
-        sub_label.setStyleSheet("color: #CAC4D0; font-size: 12px;")
+        sub_label = QLabel("Dettatura vocale")
+        sub_label.setStyleSheet("color: #A9A39B; font-size: 12px;")
 
         header_text_layout.addWidget(title_label)
         header_text_layout.addWidget(sub_label)
@@ -59,36 +56,30 @@ class SettingsDialog(QDialog):
         header_layout.addStretch()
 
         badge_label = QLabel("v1.1.0")
-        badge_label.setStyleSheet("""
-            background-color: #064E3B;
-            color: #86EFAC;
-            border-radius: 12px;
-            padding: 4px 12px;
-            font-weight: 700;
-            font-size: 11px;
-        """)
+        badge_label.setStyleSheet("color: #726D66; font-size: 11px;")
         header_layout.addWidget(badge_label)
         main_layout.addLayout(header_layout)
 
         # Tabs Material 3
         self.tabs = QTabWidget()
-        self.tabs.addTab(self._create_api_tab(), "🔑 Motore IA")
-        self.tabs.addTab(self._create_position_tab(), "🏝️ Pillola & Posizione")
-        self.tabs.addTab(self._create_audio_tab(), "🎙️ Audio & Mic")
-        self.tabs.addTab(self._create_hotkey_tab(), "⚡ Tasti & Trigger")
-        self.tabs.addTab(self._create_presets_tab(), "🧠 Stili & Lessico")
+        self.tabs.setUsesScrollButtons(False)
+        self.tabs.addTab(self._create_api_tab(), "Motore")
+        self.tabs.addTab(self._create_position_tab(), "Pillola")
+        self.tabs.addTab(self._create_audio_tab(), "Audio")
+        self.tabs.addTab(self._create_hotkey_tab(), "Tasti")
+        self.tabs.addTab(self._create_presets_tab(), "Stili")
         main_layout.addWidget(self.tabs)
 
         # Barra Azioni Inferiore
         btn_layout = QHBoxLayout()
-        btn_layout.setSpacing(12)
+        btn_layout.setSpacing(8)
         btn_layout.addStretch()
 
         self.btn_cancel = QPushButton("Annulla")
         self.btn_cancel.clicked.connect(self.reject)
         btn_layout.addWidget(self.btn_cancel)
 
-        self.btn_save = QPushButton("Salva Impostazioni")
+        self.btn_save = QPushButton("Salva")
         self.btn_save.setObjectName("PrimaryButton")
         self.btn_save.clicked.connect(self._save_and_close)
         btn_layout.addWidget(self.btn_save)
@@ -102,15 +93,15 @@ class SettingsDialog(QDialog):
     def _create_api_tab(self) -> QWidget:
         widget = QWidget()
         layout = QVBoxLayout(widget)
-        layout.setSpacing(16)
+        layout.setSpacing(12)
 
-        group_provider = QGroupBox("Provider & Auto-Discovery Modello")
+        group_provider = QGroupBox("Motore e modello")
         prov_layout = QVBoxLayout(group_provider)
         prov_layout.setSpacing(10)
 
         self.combo_provider = QComboBox()
-        self.combo_provider.addItem("Groq (Whisper Turbo + Auto-Discovery LLM ~300ms)", "groq")
-        self.combo_provider.addItem("Google Gemini (Gemini 2.5 Flash)", "gemini")
+        self.combo_provider.addItem("Groq (Whisper Turbo, modello automatico)", "groq")
+        self.combo_provider.addItem("Google Gemini (Flash)", "gemini")
         self.combo_provider.addItem("OpenAI (Whisper-1 + GPT-4o-mini)", "openai")
 
         current_prov = self.config.get("active_provider", "groq")
@@ -119,18 +110,18 @@ class SettingsDialog(QDialog):
             self.combo_provider.setCurrentIndex(idx)
         prov_layout.addWidget(self.combo_provider)
 
-        info_lbl = QLabel("✨ Groq scansiona automaticamente il tuo account selezionando il modello migliore senza errori 404.")
-        info_lbl.setStyleSheet("color: #86EFAC; font-size: 11px; font-weight: 500;")
+        info_lbl = QLabel("Groq sceglie da solo il modello migliore del tuo account.")
+        info_lbl.setStyleSheet("color: #A9A39B; font-size: 12px;")
         info_lbl.setWordWrap(True)
         prov_layout.addWidget(info_lbl)
         layout.addWidget(group_provider)
 
-        group_keys = QGroupBox("Chiavi di Accesso API")
+        group_keys = QGroupBox("Chiavi API")
         keys_layout = QVBoxLayout(group_keys)
         keys_layout.setSpacing(10)
 
         # Groq Key
-        keys_layout.addWidget(QLabel("Chiave Groq (console.groq.com):"))
+        keys_layout.addWidget(QLabel("Chiave Groq (console.groq.com)"))
         self.input_groq_key = QLineEdit()
         self.input_groq_key.setEchoMode(QLineEdit.Password)
         self.input_groq_key.setText(self.config.get("groq_api_key", ""))
@@ -138,7 +129,7 @@ class SettingsDialog(QDialog):
         keys_layout.addWidget(self.input_groq_key)
 
         # Gemini Key
-        keys_layout.addWidget(QLabel("Chiave Gemini (aistudio.google.com):"))
+        keys_layout.addWidget(QLabel("Chiave Gemini (aistudio.google.com)"))
         self.input_gemini_key = QLineEdit()
         self.input_gemini_key.setEchoMode(QLineEdit.Password)
         self.input_gemini_key.setText(self.config.get("gemini_api_key", ""))
@@ -146,7 +137,7 @@ class SettingsDialog(QDialog):
         keys_layout.addWidget(self.input_gemini_key)
 
         # OpenAI Key
-        keys_layout.addWidget(QLabel("Chiave OpenAI (platform.openai.com):"))
+        keys_layout.addWidget(QLabel("Chiave OpenAI (platform.openai.com)"))
         self.input_openai_key = QLineEdit()
         self.input_openai_key.setEchoMode(QLineEdit.Password)
         self.input_openai_key.setText(self.config.get("openai_api_key", ""))
@@ -159,7 +150,7 @@ class SettingsDialog(QDialog):
         btn_row.addWidget(self.chk_show_keys)
         btn_row.addStretch()
 
-        self.btn_test_api = QPushButton("Verifica Connessione IA")
+        self.btn_test_api = QPushButton("Verifica connessione")
         self.btn_test_api.setObjectName("TonalButton")
         self.btn_test_api.clicked.connect(self._test_api_connection)
         btn_row.addWidget(self.btn_test_api)
@@ -195,21 +186,21 @@ class SettingsDialog(QDialog):
                 res, err = self.ai_client._polish_groq("prova di test", "Rispondi OK")
                 if err:
                     raise Exception(err)
-                QMessageBox.information(self, "Successo", f"✅ Groq operativo al 100%!\nModello LLM agganciato: {best_model}")
+                QMessageBox.information(self, "Groq", f"Groq risponde. Modello usato: {best_model}")
             elif prov == "gemini":
                 res, err = self.ai_client._polish_gemini("test", "Rispondi OK")
                 if err:
                     raise Exception(err)
-                QMessageBox.information(self, "Successo", "✅ Connessione a Google Gemini riuscita con successo!")
+                QMessageBox.information(self, "Gemini", "Gemini risponde.")
             elif prov == "openai":
                 res, err = self.ai_client._polish_openai("test", "Rispondi OK")
                 if err:
                     raise Exception(err)
-                QMessageBox.information(self, "Successo", "✅ Connessione a OpenAI riuscita con successo!")
+                QMessageBox.information(self, "OpenAI", "OpenAI risponde.")
         except Exception as e:
-            QMessageBox.critical(self, "Errore Connessione", f"Impossibile connettersi al provider:\n{e}")
+            QMessageBox.critical(self, "Connessione non riuscita", f"Impossibile connettersi al provider:\n{e}")
         finally:
-            self.btn_test_api.setText("Verifica Connessione IA")
+            self.btn_test_api.setText("Verifica connessione")
             self.btn_test_api.setEnabled(True)
 
     # =========================================================================
@@ -219,27 +210,26 @@ class SettingsDialog(QDialog):
     def _create_position_tab(self) -> QWidget:
         widget = QWidget()
         layout = QVBoxLayout(widget)
-        layout.setSpacing(16)
+        layout.setSpacing(12)
 
-        group_drag = QGroupBox("Posizione & Movimento Pillola")
+        group_drag = QGroupBox("Posizione e movimento")
         drag_layout = QVBoxLayout(group_drag)
         drag_layout.setSpacing(12)
 
         desc = QLabel(
-            "💡 Puoi trascinare la pillola di ascolto tenendola premuta e spostandola col mouse ovunque sul desktop.\n"
-            "La posizione viene memorizzata automaticamente. Avvicinandola a un bordo dello schermo si aggancerà magneticamente.\n"
-            "Con il pulsante – a destra la pillola si riduce a una semplice icona circolare: un clic sull'icona la riespande."
+            "Trascina la pillola tenendola premuta. La posizione resta salvata e si aggancia ai bordi.\n"
+            "Con il pulsante – la pillola si riduce a icona: un clic la riapre."
         )
         desc.setWordWrap(True)
-        desc.setStyleSheet("color: #E6E0E9; line-height: 18px; font-size: 13px;")
+        desc.setStyleSheet("color: #A9A39B; font-size: 12px;")
         drag_layout.addWidget(desc)
 
-        self.chk_minimized = QCheckBox("Avvia la pillola ridotta a icona (minimizzata)")
+        self.chk_minimized = QCheckBox("Avvia la pillola come icona ridotta")
         self.chk_minimized.setChecked(bool(self.config.get("pill_minimized", False)))
         drag_layout.addWidget(self.chk_minimized)
 
         btn_row = QHBoxLayout()
-        self.btn_reset_pos = QPushButton("Ripristina Pillola al Centro (In Alto)")
+        self.btn_reset_pos = QPushButton("Riporta la pillola in alto al centro")
         self.btn_reset_pos.setObjectName("TonalButton")
         self.btn_reset_pos.clicked.connect(self._reset_pill_position)
         btn_row.addWidget(self.btn_reset_pos)
@@ -248,10 +238,10 @@ class SettingsDialog(QDialog):
 
         layout.addWidget(group_drag)
 
-        group_look = QGroupBox("Aspetto & Trasparenza")
+        group_look = QGroupBox("Aspetto")
         look_layout = QVBoxLayout(group_look)
 
-        look_layout.addWidget(QLabel("Opacità della pillola a schermo:"))
+        look_layout.addWidget(QLabel("Opacità della pillola"))
         self.slider_opacity = QSlider(Qt.Horizontal)
         self.slider_opacity.setRange(70, 100)
         self.slider_opacity.setValue(int(self.config.get("island_opacity", 0.96) * 100))
@@ -267,7 +257,7 @@ class SettingsDialog(QDialog):
         self.config.set("island_position", "top")
         if self.island:
             self.island.reset_to_default_position("top")
-        QMessageBox.information(self, "Posizione Ripristinata", "La pillola è stata riposizionata al centro in alto dello schermo.")
+        QMessageBox.information(self, "Posizione ripristinata", "La pillola è tornata in alto al centro.")
 
     # =========================================================================
     # TAB 3: AUDIO & MICROFONO
@@ -276,14 +266,14 @@ class SettingsDialog(QDialog):
     def _create_audio_tab(self) -> QWidget:
         widget = QWidget()
         layout = QVBoxLayout(widget)
-        layout.setSpacing(16)
+        layout.setSpacing(12)
 
-        group_device = QGroupBox("Periferica Audio di Registrazione")
+        group_device = QGroupBox("Microfono")
         dev_layout = QVBoxLayout(group_device)
 
         self.combo_devices = QComboBox()
         devices = AudioRecorder.get_input_devices()
-        self.combo_devices.addItem("Predefinito di Sistema (Raccomandato)", None)
+        self.combo_devices.addItem("Predefinito di sistema", None)
         saved_device = self.config.get("input_device_index", None)
 
         selected_idx = 0
@@ -296,7 +286,7 @@ class SettingsDialog(QDialog):
         dev_layout.addWidget(self.combo_devices)
 
         test_row = QHBoxLayout()
-        self.btn_test_mic = QPushButton("Test Volume Microfono")
+        self.btn_test_mic = QPushButton("Prova microfono")
         self.btn_test_mic.clicked.connect(self._toggle_mic_test)
         test_row.addWidget(self.btn_test_mic)
 
@@ -307,30 +297,30 @@ class SettingsDialog(QDialog):
         self.mic_level_bar.setFixedHeight(10)
         self.mic_level_bar.setStyleSheet("""
             QProgressBar {
-                background-color: #1D1B20;
-                border: 1px solid #49454F;
-                border-radius: 5px;
+                background-color: #151413;
+                border: 1px solid #2C2A27;
+                border-radius: 4px;
             }
             QProgressBar::chunk {
-                background-color: #86EFAC;
-                border-radius: 4px;
+                background-color: #E8A45C;
+                border-radius: 3px;
             }
         """)
         test_row.addWidget(self.mic_level_bar)
         dev_layout.addLayout(test_row)
         layout.addWidget(group_device)
 
-        group_vad = QGroupBox("Filtro Rumore & Suoni")
+        group_vad = QGroupBox("Silenzio e suoni")
         vad_layout = QVBoxLayout(group_vad)
 
-        vad_layout.addWidget(QLabel("Sensibilità soglia silenzio (VAD):"))
+        vad_layout.addWidget(QLabel("Soglia del silenzio"))
         self.slider_vad = QSlider(Qt.Horizontal)
         self.slider_vad.setRange(5, 45)
         current_vad = int(self.config.get("silence_threshold_rms", 0.012) * 1000)
         self.slider_vad.setValue(max(5, min(45, current_vad)))
         vad_layout.addWidget(self.slider_vad)
 
-        self.chk_sound_effects = QCheckBox("Segnali acustici discreti all'avvio e termine dettatura")
+        self.chk_sound_effects = QCheckBox("Suoni brevi all'avvio e alla fine")
         self.chk_sound_effects.setChecked(self.config.get("play_sound_effects", True))
         vad_layout.addWidget(self.chk_sound_effects)
 
@@ -342,7 +332,7 @@ class SettingsDialog(QDialog):
         if self.test_recorder is not None:
             self.test_recorder.stop_recording()
             self.test_recorder = None
-            self.btn_test_mic.setText("Test Volume Microfono")
+            self.btn_test_mic.setText("Prova microfono")
             self.mic_level_bar.setValue(0)
         else:
             dev_idx = self.combo_devices.currentData()
@@ -351,7 +341,7 @@ class SettingsDialog(QDialog):
             )
             self.test_recorder.set_device(dev_idx)
             if self.test_recorder.start_recording():
-                self.btn_test_mic.setText("Ferma Test")
+                self.btn_test_mic.setText("Ferma prova")
             else:
                 self.test_recorder = None
                 QMessageBox.warning(self, "Errore", "Impossibile aprire il microfono selezionato.")
@@ -363,14 +353,14 @@ class SettingsDialog(QDialog):
     def _create_hotkey_tab(self) -> QWidget:
         widget = QWidget()
         layout = QVBoxLayout(widget)
-        layout.setSpacing(16)
+        layout.setSpacing(12)
 
-        group_trigger = QGroupBox("Scorciatoia di Attivazione")
+        group_trigger = QGroupBox("Tasto di attivazione")
         trig_layout = QVBoxLayout(group_trigger)
 
-        trig_layout.addWidget(QLabel("Tasto di scelta rapida globale:"))
+        trig_layout.addWidget(QLabel("Tasto globale"))
         self.combo_hotkey = QComboBox()
-        self.combo_hotkey.addItem("F8 (Consigliato, rapido e senza conflitti)", "F8")
+        self.combo_hotkey.addItem("F8 (consigliato)", "F8")
         self.combo_hotkey.addItem("F9", "F9")
         self.combo_hotkey.addItem("F10", "F10")
         self.combo_hotkey.addItem("F12", "F12")
@@ -382,10 +372,10 @@ class SettingsDialog(QDialog):
             self.combo_hotkey.setCurrentIndex(idx)
         trig_layout.addWidget(self.combo_hotkey)
 
-        trig_layout.addWidget(QLabel("Modalità del tasto:"))
+        trig_layout.addWidget(QLabel("Modalità"))
         self.combo_mode = QComboBox()
-        self.combo_mode.addItem("Toggle (Premi una volta per parlare, ripremi per incollare)", "toggle")
-        self.combo_mode.addItem("Push-to-Talk (Tieni premuto mentre parli, rilascia per incollare)", "push_to_talk")
+        self.combo_mode.addItem("Toggle (premi per parlare, ripremi per inserire)", "toggle")
+        self.combo_mode.addItem("Push-to-talk (tieni premuto mentre parli)", "push_to_talk")
 
         idx_m = self.combo_mode.findData(self.config.get("hotkey_mode", "toggle"))
         if idx_m >= 0:
@@ -393,14 +383,14 @@ class SettingsDialog(QDialog):
         trig_layout.addWidget(self.combo_mode)
         layout.addWidget(group_trigger)
 
-        group_options = QGroupBox("Iniezione & Avvio")
+        group_options = QGroupBox("Inserimento e avvio")
         opt_layout = QVBoxLayout(group_options)
 
-        self.chk_auto_paste = QCheckBox("Incolla automaticamente il testo formattato dove stavi scrivendo")
+        self.chk_auto_paste = QCheckBox("Inserisce il testo dove stai scrivendo")
         self.chk_auto_paste.setChecked(self.config.get("auto_paste", True))
         opt_layout.addWidget(self.chk_auto_paste)
 
-        self.chk_startup = QCheckBox("Avvia OpenFlow automaticamente all'accesso a Windows")
+        self.chk_startup = QCheckBox("Apre OpenFlow all'accesso di Windows")
         self.chk_startup.setChecked(self._is_launch_on_startup_enabled())
         opt_layout.addWidget(self.chk_startup)
 
@@ -415,32 +405,32 @@ class SettingsDialog(QDialog):
     def _create_presets_tab(self) -> QWidget:
         widget = QWidget()
         layout = QVBoxLayout(widget)
-        layout.setSpacing(16)
+        layout.setSpacing(12)
 
-        group_preset = QGroupBox("Stile di Scrittura Predefinito")
+        group_preset = QGroupBox("Stile predefinito")
         pres_layout = QVBoxLayout(group_preset)
 
         self.combo_preset = QComboBox()
-        self.combo_preset.addItem("Casual (Naturale) • Fluido per chat e messaggistica", "casual")
-        self.combo_preset.addItem("Professional (Formale) • Email di lavoro e documenti", "professional")
-        self.combo_preset.addItem("Concise (Sintetico) • Diretto, solo i fatti salienti", "concise")
-        self.combo_preset.addItem("Technical (Code & Tech) • Preserva variabili, comandi e codice", "technical")
+        self.combo_preset.addItem("Naturale - fluido per chat e messaggi", "casual")
+        self.combo_preset.addItem("Formale - email e documenti", "professional")
+        self.combo_preset.addItem("Sintesi - solo i fatti", "concise")
+        self.combo_preset.addItem("Tecnico - codice, comandi e nomi tecnici", "technical")
 
         idx_p = self.combo_preset.findData(self.config.get("active_preset", "casual"))
         if idx_p >= 0:
             self.combo_preset.setCurrentIndex(idx_p)
         pres_layout.addWidget(self.combo_preset)
 
-        info_chip = QLabel("💡 Puoi cambiare stile anche toccando il chip sul lato destro della pillola fluttuante!")
-        info_chip.setStyleSheet("color: #86EFAC; font-size: 11px;")
+        info_chip = QLabel("Si cambia anche dal chip sulla pillola.")
+        info_chip.setStyleSheet("color: #726D66; font-size: 12px;")
         pres_layout.addWidget(info_chip)
         layout.addWidget(group_preset)
 
-        group_vocab = QGroupBox("Vocabolario & Termini Personali")
+        group_vocab = QGroupBox("Vocabolario")
         voc_layout = QVBoxLayout(group_vocab)
-        voc_layout.addWidget(QLabel("Nomi propri, sigle o termini tecnici separati da virgola:"))
+        voc_layout.addWidget(QLabel("Nomi e termini separati da virgola"))
         self.input_vocab = QTextEdit()
-        self.input_vocab.setPlaceholderText("Es: OpenFlow, Bocelli, PySide6, Docker, AMD, Ryzen, RTX, HyperOS...")
+        self.input_vocab.setPlaceholderText("OpenFlow, Bocelli, PySide6, AMD, Ryzen, RTX...")
         self.input_vocab.setText(self.config.get("custom_vocabulary", ""))
         self.input_vocab.setFixedHeight(75)
         voc_layout.addWidget(self.input_vocab)

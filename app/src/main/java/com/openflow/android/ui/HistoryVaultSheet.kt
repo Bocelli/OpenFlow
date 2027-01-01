@@ -72,9 +72,9 @@ fun HistoryVaultSheet(
             ) {
                 Column {
                     Text(
-                        text = "History Vault",
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
+                        text = "Cronologia",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
                         color = TextPrimary
                     )
                     Text(
@@ -93,7 +93,7 @@ fun HistoryVaultSheet(
                                 Toast.makeText(context, "Cronologia cancellata", Toast.LENGTH_SHORT).show()
                             }
                         ) {
-                            Text("Svuota", color = StatusAmber, fontSize = 12.5.sp)
+                            Text("Svuota", color = Danger, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         }
                     }
 
@@ -201,10 +201,10 @@ private fun HistoryItemCard(
                         .padding(horizontal = 7.dp, vertical = 2.dp)
                 ) {
                     Text(
-                        text = item.provider.uppercase(Locale.getDefault()),
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = StatusEmerald
+                        text = item.provider.replaceFirstChar { it.uppercase() },
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = TextSecondary
                     )
                 }
                 Spacer(modifier = Modifier.width(6.dp))
@@ -216,8 +216,8 @@ private fun HistoryItemCard(
                         .padding(horizontal = 7.dp, vertical = 2.dp)
                 ) {
                     Text(
-                        text = item.preset.uppercase(Locale.getDefault()),
-                        fontSize = 10.sp,
+                        text = item.preset.replaceFirstChar { it.uppercase() },
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         color = TextSecondary
                     )
