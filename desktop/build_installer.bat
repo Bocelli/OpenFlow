@@ -37,6 +37,6 @@ echo ========================================================
 echo.
 echo ========================================================
 echo  TUTTO COMPLETATO CON SUCCESSO!
-echo  Installer: dist\installer\OpenFlow-Setup-v1.1.0.exe
+echo  Installer: dist\installer\OpenFlow-Setup-v1.1.1.exe
 echo ========================================================
 pause

@@ -96,7 +96,7 @@ class SettingsDialog(QDialog):
 
         header_layout.addStretch()
 
-        badge_label = QLabel("v1.1.0")
+        badge_label = QLabel("v1.1.1")
         badge_label.setStyleSheet("color: #726D66; font-size: 11px;")
         header_layout.addWidget(badge_label)
         main_layout.addLayout(header_layout)

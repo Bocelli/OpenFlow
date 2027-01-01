@@ -17,7 +17,7 @@ puoi iniziare gratis con **Groq** o **Google Gemini**, oppure usare **OpenAI** p
 | :--- | :--- | :--- |
 | **Android** (consigliata) | [`releases/OpenFlow-Release-C-NotchDocked.apk`](releases/OpenFlow-Release-C-NotchDocked.apk) | Dynamic Island universale, zero root, Android 8+ |
 | **Android** (Xiaomi HyperOS) | [`releases/OpenFlow-Release-A-HyperOS.apk`](releases/OpenFlow-Release-A-HyperOS.apk) | Versione sperimentale con Super Island HyperOS / LSPosed |
-| **Windows 10/11** | [`releases/desktop/OpenFlow-Setup-v1.1.0.exe`](releases/desktop/OpenFlow-Setup-v1.1.0.exe) | Installer completo, non richiede privilegi di amministratore |
+| **Windows 10/11** | [`releases/desktop/OpenFlow-Setup-v1.1.1.exe`](releases/desktop/OpenFlow-Setup-v1.1.1.exe) | Installer completo, non richiede privilegi di amministratore |
 | **Brochure** | [`brochure/OpenFlow-Brochure.html`](brochure/OpenFlow-Brochure.html) · [`brochure/OpenFlow-Brochure.pdf`](brochure/OpenFlow-Brochure.pdf) | Presentazione e guida rapida |
 
 ---
@@ -98,7 +98,7 @@ Comportamento automatico:
 
 In *Calibrazione Dynamic Island* puoi:
 - spostare la bolla su/giù di 1 dp alla volta;
-- premere **🎯 Centra su Foro** per allinearla automaticamente al punch-hole tramite `DisplayCutout`;
+- premere **Allinea al foro** per allinearla automaticamente al punch-hole tramite `DisplayCutout`;
 - regolare l'offset orizzontale a passi di 1 o 10 dp (utile per fori laterali come OnePlus 8T).
 
 ### 5. Stili di scrittura
@@ -107,14 +107,14 @@ In *Calibrazione Dynamic Island* puoi:
 | :--- | :--- |
 | **Naturale** | Chat e messaggi: testo logico, paragrafi per argomento, tono personale |
 | **Whisper Diretto** | Latenza minima: solo trascrizione Whisper, senza passaggio LLM |
-| **Professionale / Email** | Email di lavoro e comunicazioni formali |
-| **Appunti & Elenchi** | Riassunto in punti chiave |
-| **Prompt per LLM** | Trasforma il parlato in un prompt chiaro per ChatGPT/Claude |
+| **Professionale** | Email di lavoro e comunicazioni formali |
+| **Elenchi** | Riassunto in punti chiave |
+| **Prompt** | Trasforma il parlato in un prompt chiaro per ChatGPT/Claude |
 
 ### 6. Altri strumenti Android
 
-- **History Vault**: ultime 50 trascrizioni salvate offline nell'app (copia, elimina, svuota).
-- **Diagnostica & Dump Log**: genera un report con dispositivo, permessi, configurazione (chiavi mascherate) e logcat; condividilo o copialo.
+- **Cronologia**: ultime 50 trascrizioni salvate offline nell'app (copia, elimina, svuota).
+- **Diagnostica**: genera un report con dispositivo, permessi, configurazione (chiavi mascherate) e logcat; condividilo o copialo.
 - **Aggiornamenti GitHub**: controlla `version.json` e, se c'è una nuova versione, scarica e installa l'APK direttamente dall'app.
 - **Tile nei Quick Settings**: mostra/nasconde la bolla con un tocco dalla tendina notifiche.
 - **Notifica persistente**: mantiene attivo il servizio di accessibilità.
@@ -140,10 +140,10 @@ Vedi anche [`desktop/README.md`](desktop/README.md).
 
 ### 1. Installazione
 
-1. Scarica [`releases/desktop/OpenFlow-Setup-v1.1.0.exe`](releases/desktop/OpenFlow-Setup-v1.1.0.exe).
+1. Scarica [`releases/desktop/OpenFlow-Setup-v1.1.1.exe`](releases/desktop/OpenFlow-Setup-v1.1.1.exe).
 2. Avvia l'installer. Windows SmartScreen può mostrare un avviso perché l'eseguibile non è firmato: scegli *Ulteriori informazioni → Esegui comunque*.
 3. L'installer non richiede privilegi di amministratore, crea le scorciatoie su Desktop e Menu Start e aggiunge la disinstallazione in *Impostazioni → App*.
-4. Al primo avvio si apre la finestra Impostazioni: incolla la chiave API del provider scelto e premi **Verifica Connessione IA**.
+4. Al primo avvio si apre la finestra Impostazioni: incolla la chiave API del provider scelto e premi **Verifica connessione**.
 
 Requisiti: **Windows 10 o 11**, microfono funzionante, connessione a Internet.
 
@@ -155,24 +155,24 @@ La pillola non ruba mai il focus: puoi dettare dentro Word, VS Code, browser, Te
 | :--- | :--- |
 | **F8** (configurabile: F9/F10/F12, Ctrl+Alt+Spazio, Ctrl+Shift+Spazio) | In modalità *Toggle*: premi per iniziare, ripremi per fermare e incollare. In *Push-to-Talk*: tieni premuto mentre parli, rilascia per incollare |
 | **Trascina la pillola** | Spostala dove vuoi; si aggancia ai bordi e ricorda la posizione |
-| **Clic sul chip a destra** (CASUAL / FORMALE / SINTESI / TECNICO) | Cambia stile di scrittura al volo |
+| **Clic sul chip a destra** (Naturale / Formale / Sintesi / Tecnico) | Cambia stile di scrittura al volo |
 | **Pulsante – a destra** | **Minimizza la pillola in una semplice icona circolare** |
 | **Clic sull'icona ridotta** | Riespande la pillola nella posizione attuale |
 | **Doppio clic sulla pillola** | Apre le Impostazioni |
 | **Icona nella barra di sistema** | Mostra/nascondi pillola, riduci/espandi, cambia preset, apri Impostazioni, Esci |
 
 La pillola ridotta a icona continua a mostrare lo stato:
-- **a riposo**: glifo acustico a 3 barre nel colore dello stile attivo;
-- **in ascolto**: mini equalizzatore animato verde;
+- **a riposo**: marchio a 3 tacche con spia ambra;
+- **in ascolto**: tacche che seguono la voce con spia rossa di registrazione;
 - **in elaborazione**: arco rotante ambra;
-- **completato**: spunta verde;
+- **completato**: spunta verde spenta;
 - **errore**: punto esclamativo rosso.
 
 Anche l'icona ridotta è trascinabile e si aggancia ai bordi.
 
 ### 3. Impostazioni principali
 
-- **Motore IA**: provider, tre chiavi API, pulsante *Verifica Connessione IA*.
+- **Motore IA**: provider, tre chiavi API, pulsante *Verifica connessione*.
 - **Pillola & Posizione**: avvio ridotto a icona, opacità, ripristino posizione al centro.
 - **Audio & Mic**: scelta del microfono, test volume in tempo reale, soglia VAD anti-silenzio, segnali acustici.
 - **Tasti & Trigger**: scorciatoia globale, modalità Toggle/Push-to-Talk, incolla automatico, avvio con Windows.
@@ -245,7 +245,7 @@ Per generare eseguibile e installer:
 ```powershell
 cd desktop
 build_installer.bat
-# Installer: dist\installer\OpenFlow-Setup-v1.1.0.exe
+# Installer: dist\installer\OpenFlow-Setup-v1.1.1.exe
 ```
 
 ---
@@ -257,6 +257,16 @@ build_installer.bat
 - **Windows**: la configurazione è in `%USERPROFILE%\.openflow\config.json`; nessuna telemetria.
 - **Cronologia**: su Android le ultime 50 trascrizioni restano sul dispositivo; puoi svuotarle in qualsiasi momento.
 - L'audio viene eliminato dal dispositivo dopo l'elaborazione.
+
+---
+
+## Novità v1.1.1
+
+- **Nuova interfaccia** su Android e Windows: grafite caldo, alluminio spento e un solo accento ambra; rosso solo per registrazione ed errore, verde spento solo per successo.
+- **Android**: ridisegnati bolla, configurazione guidata, schermata principale, cronologia, diagnostica, aggiornamenti e dialogo batteria.
+- **Windows**: ridisegnati pillola, icona ridotta, impostazioni, menu nella barra di sistema e riquadri di messaggio.
+- Tolti emoji, aloni colorati, etichette maiuscole e testi duplicati.
+- Installer Windows e APK aggiornati alla v1.1.1.
 
 ---
 

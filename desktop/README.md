@@ -10,10 +10,10 @@ Usa le tue chiavi API: **Groq** e **Gemini** sono gratuiti, **OpenAI** è a cons
 
 ## Installazione
 
-1. Scarica ed esegui [`releases/desktop/OpenFlow-Setup-v1.1.0.exe`](../releases/desktop/OpenFlow-Setup-v1.1.0.exe).
+1. Scarica ed esegui [`releases/desktop/OpenFlow-Setup-v1.1.1.exe`](../releases/desktop/OpenFlow-Setup-v1.1.1.exe).
 2. Se Windows SmartScreen mostra un avviso (eseguibile non firmato) scegli *Ulteriori informazioni → Esegui comunque*.
 3. L'installer non richiede privilegi di amministratore e crea le scorciatoie su Desktop e Menu Start.
-4. Al primo avvio si apre la finestra Impostazioni: scegli il provider, incolla la chiave API e premi **Verifica Connessione IA**.
+4. Al primo avvio si apre la finestra Impostazioni: scegli il provider, incolla la chiave API e premi **Verifica connessione**.
 
 Chiavi API:
 - Groq (gratis): https://console.groq.com/keys
@@ -26,8 +26,8 @@ Chiavi API:
 
 - **Trascrizione veloce**: Groq Whisper `whisper-large-v3-turbo`, OpenAI `whisper-1` o Gemini multimodale.
 - **Rifinitura LLM**: rimuove esitazioni, corregge refusi fonetici, aggiunge punteggiatura e paragrafi.
-- **4 stili** (Casual, Formale, Sintesi, Tecnico) più il vocabolario personalizzato.
-- **Pillola fluttuante Material 3**: trascinabile, aggancio magnetico ai bordi, posizione memorizzata, nessun furto di focus (`WS_EX_NOACTIVATE`).
+- **4 stili** (Naturale, Formale, Sintesi, Tecnico) più il vocabolario personalizzato.
+- **Pillola fluttuante in grafite e ambra**: trascinabile, aggancio magnetico ai bordi, posizione memorizzata, nessun furto di focus (`WS_EX_NOACTIVATE`).
 - **Pillola minimizzabile a icona**: premi il pulsante **–** a destra della pillola per ridurla a una semplice icona circolare. Un clic sull'icona la riespande. Anche da tray: *Riduci a Icona / Espandi Pillola*.
 - **Stato visibile anche da icona**: glifo a riposo, equalizzatore in ascolto, arco in elaborazione, spunta di successo, errore.
 - **Chip preset cliccabile** sulla pillola per cambiare stile al volo (anche dal menu tray).
@@ -73,7 +73,7 @@ Per creare eseguibile e installer:
 ```powershell
 cd desktop
 build_installer.bat
-# Installer: dist\installer\OpenFlow-Setup-v1.1.0.exe
+# Installer: dist\installer\OpenFlow-Setup-v1.1.1.exe
 ```
 
 Requisiti di build: Python 3.10+, PyInstaller, Inno Setup 6.

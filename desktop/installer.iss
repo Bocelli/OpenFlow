@@ -1,10 +1,10 @@
 ; ========================================================
 ; OpenFlow Desktop - Inno Setup Script
-; Genera l'installer professionale Windows per OpenFlow v1.1.0
+; Genera l'installer professionale Windows per OpenFlow v1.1.1
 ; ========================================================
 
 #define MyAppName "OpenFlow"
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.1.1"
 #define MyAppPublisher "OpenFlow"
 #define MyAppURL "https://github.com/Bocelli/OpenFlow"
 #define MyAppExeName "OpenFlow.exe"

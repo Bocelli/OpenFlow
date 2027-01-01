@@ -1048,7 +1048,7 @@ fun MainSettingsScreen(
                             }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "v${context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.1.0"} · Controlla release e scarica l'APK",
+                                text = "v${context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.1.1"} · Controlla release e scarica l'APK",
                                 color = TextSecondary,
                                 fontSize = 12.sp
                             )
